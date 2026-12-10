@@ -1,0 +1,89 @@
+{
+  "source": "original_data/Data.zip",
+  "stock_month_rows": 2551309,
+  "duplicated_stock_month_keys": 0,
+  "incomplete_rows": 0,
+  "nonpositive_size_rows": 0,
+  "raw_date_bounds": [
+    19630131,
+    20151231
+  ],
+  "distinct_dates": 636,
+  "label_minus_raw_month_counts": {
+    "12": 636
+  },
+  "factor_columns": [
+    "Date",
+    "Mkt-RF",
+    "LME",
+    "BEME",
+    "OP",
+    "Investment",
+    "r12_2",
+    "ST_REV",
+    "LT_REV",
+    "AC",
+    "IdioVol",
+    "Lturnover",
+    "rf"
+  ],
+  "calendar_first_split_boundaries": [
+    196401,
+    198312,
+    198401,
+    199312,
+    199401,
+    201612
+  ],
+  "factor_rf_max_abs_delta": 1.734723475976807e-18,
+  "first_month_stocks": 504,
+  "first_root_vw_total": 0.04963079270932823,
+  "first_root_ew_total": 0.07435784223359657,
+  "first_root_excess": 0.0466307927093281,
+  "public_root_first": 0.026595593542343,
+  "public_vs_demo_node_max_abs_delta_as_supplied": 0.487185072164594,
+  "public_and_demo_selected_ids_in_common": [
+    ".1",
+    "122.1111",
+    "2122.11111",
+    "2221.11111",
+    "3111.11111",
+    "3133.12122",
+    "3331.12221"
+  ],
+  "ts_cells": {
+    "32": {
+      "shape": [
+        636,
+        32
+      ],
+      "first_month_max_abs_delta": 3.191891195797325e-16,
+      "empty_first_month": 0
+    },
+    "64": {
+      "shape": [
+        636,
+        64
+      ],
+      "first_month_max_abs_delta": 4.718447854656915e-16,
+      "empty_first_month": 0
+    }
+  },
+  "node_columns_before_filter": 1555,
+  "node_shape_after_filter": [
+    636,
+    1507
+  ],
+  "depth_counts": {
+    "0": 1,
+    "1": 6,
+    "2": 36,
+    "3": 216,
+    "4": 1248
+  },
+  "filtered_nonfinite": 0,
+  "same_grid_files_1_1_and_4_13": {
+    "cv_3": false,
+    "full": false
+  }
+}

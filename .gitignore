@@ -1,0 +1,29 @@
+# Local Python and R environments
+.venv/
+.runtime/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.Rhistory
+.RData
+
+# Author-provided source packages and extracted files; see README for downloads
+/original/
+
+# Rebuildable data and run state
+/data/cache/
+/runs/
+/archive/superseded/
+/archive/logs/
+/archive/audit/*.tgz
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS/editor temporary files
+.DS_Store
+*~

@@ -1,0 +1,13 @@
+在隔离复算目录中修改 nodes.so 末尾字节，并让测试编译器以 77 退出。
+stock_panel	verified-cache
+compiler	running
+compiler	failed	77
+
+移除编译器替身后，使用同一命令恢复。
+stock_panel	verified-cache
+compiler	running
+compiler	passed
+prepare	running
+prepare	passed
+
+恢复后 nodes.so 与原二进制逐字节一致。

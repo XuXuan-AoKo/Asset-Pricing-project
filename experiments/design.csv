@@ -1,0 +1,2 @@
+first_month,last_month,training_months,validation_months,mean_max,mean_step,ridge_start_power,ridge_end_power,ridge_power_step
+1964-01,2016-12,240,120,0.90,0.05,5,8,0.25

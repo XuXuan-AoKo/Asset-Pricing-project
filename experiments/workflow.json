@@ -1,0 +1,3559 @@
+{
+ "input_checks": {
+  "needs": [],
+  "commands": [
+   [
+    "python",
+    "src/audit_inputs.py"
+   ],
+   [
+    "python",
+    "src/check_public_nodes.py"
+   ],
+   [
+    "python",
+    "src/replay_table1.py"
+   ]
+  ],
+  "products": [
+   "data/cache/archive_metrics.csv",
+   "data/cache/archive_replay_comparison.csv",
+   "data/cache/archive_selection.csv",
+   "data/cache/archive_weights.csv",
+   "data/cache/input_checks.json",
+   "data/cache/public_node_checks.csv",
+   "data/cache/public_panel_shapes.json"
+  ]
+ },
+ "reference_sample": {
+  "needs": [],
+  "commands": [
+   [
+    "python",
+    "src/prepare_clean_inputs.py"
+   ],
+   [
+    "python",
+    "src/check_accounting_dates.py"
+   ],
+   [
+    "python",
+    "src/check_clean_universe.py"
+   ]
+  ],
+  "products": [
+   "data/cache/reference/accounting_updates.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1964.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1965.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1966.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1967.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1968.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1969.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1970.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1971.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1972.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1973.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1974.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1975.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1976.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1977.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1978.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1979.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1980.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1981.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1982.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1983.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1984.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1985.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1986.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1987.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1988.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1989.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1990.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1991.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1992.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1993.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1994.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1995.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1996.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1997.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1998.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y1999.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2000.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2001.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2002.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2003.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2004.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2005.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2006.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2007.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2008.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2009.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2010.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2011.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2012.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2013.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2014.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2015.csv",
+   "data/cache/reference/annual/LME_OP_Investment/y2016.csv",
+   "data/cache/reference/monthly_universe.csv"
+  ]
+ },
+ "reference_returns": {
+  "needs": [
+   "reference_sample"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/build_clean_returns.R"
+   ]
+  ],
+  "products": [
+   "data/cache/reference/tree.csv",
+   "data/cache/reference/ts32.csv",
+   "data/cache/reference/ts64.csv",
+   "data/cache/reference/years/1964.rds",
+   "data/cache/reference/years/1965.rds",
+   "data/cache/reference/years/1966.rds",
+   "data/cache/reference/years/1967.rds",
+   "data/cache/reference/years/1968.rds",
+   "data/cache/reference/years/1969.rds",
+   "data/cache/reference/years/1970.rds",
+   "data/cache/reference/years/1971.rds",
+   "data/cache/reference/years/1972.rds",
+   "data/cache/reference/years/1973.rds",
+   "data/cache/reference/years/1974.rds",
+   "data/cache/reference/years/1975.rds",
+   "data/cache/reference/years/1976.rds",
+   "data/cache/reference/years/1977.rds",
+   "data/cache/reference/years/1978.rds",
+   "data/cache/reference/years/1979.rds",
+   "data/cache/reference/years/1980.rds",
+   "data/cache/reference/years/1981.rds",
+   "data/cache/reference/years/1982.rds",
+   "data/cache/reference/years/1983.rds",
+   "data/cache/reference/years/1984.rds",
+   "data/cache/reference/years/1985.rds",
+   "data/cache/reference/years/1986.rds",
+   "data/cache/reference/years/1987.rds",
+   "data/cache/reference/years/1988.rds",
+   "data/cache/reference/years/1989.rds",
+   "data/cache/reference/years/1990.rds",
+   "data/cache/reference/years/1991.rds",
+   "data/cache/reference/years/1992.rds",
+   "data/cache/reference/years/1993.rds",
+   "data/cache/reference/years/1994.rds",
+   "data/cache/reference/years/1995.rds",
+   "data/cache/reference/years/1996.rds",
+   "data/cache/reference/years/1997.rds",
+   "data/cache/reference/years/1998.rds",
+   "data/cache/reference/years/1999.rds",
+   "data/cache/reference/years/2000.rds",
+   "data/cache/reference/years/2001.rds",
+   "data/cache/reference/years/2002.rds",
+   "data/cache/reference/years/2003.rds",
+   "data/cache/reference/years/2004.rds",
+   "data/cache/reference/years/2005.rds",
+   "data/cache/reference/years/2006.rds",
+   "data/cache/reference/years/2007.rds",
+   "data/cache/reference/years/2008.rds",
+   "data/cache/reference/years/2009.rds",
+   "data/cache/reference/years/2010.rds",
+   "data/cache/reference/years/2011.rds",
+   "data/cache/reference/years/2012.rds",
+   "data/cache/reference/years/2013.rds",
+   "data/cache/reference/years/2014.rds",
+   "data/cache/reference/years/2015.rds",
+   "data/cache/reference/years/2016.rds"
+  ]
+ },
+ "reference_fit": {
+  "needs": [
+   "reference_returns"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/fit_clean_table1.R",
+    "smoke"
+   ],
+   [
+    "Rscript",
+    "--vanilla",
+    "src/fit_clean_table1.R"
+   ]
+  ],
+  "products": [
+   "data/cache/reference/tree_validation.csv",
+   "data/cache/reference/tree_weights.csv",
+   "data/cache/reference/ts32_validation.csv",
+   "data/cache/reference/ts32_weights.csv",
+   "data/cache/reference/ts64_validation.csv",
+   "data/cache/reference/ts64_weights.csv"
+  ]
+ },
+ "reference": {
+  "needs": [
+   "input_checks",
+   "reference_fit"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/evaluate_clean.py"
+   ]
+  ],
+  "products": [
+   "data/cache/reference/metrics.csv",
+   "data/cache/reference/test_returns.csv",
+   "data/cache/reference/tree_paths.csv",
+   "results/tables/TableI.csv"
+  ]
+ },
+ "reference_check": {
+  "needs": [
+   "reference"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/check_clean_metrics.R"
+   ],
+   [
+    "Rscript",
+    "--vanilla",
+    "src/check_author_fits.R"
+   ]
+  ],
+  "products": [
+   "data/cache/reference/original_R_winner_checks.csv"
+  ]
+ },
+ "compiler": {
+  "needs": [],
+  "commands": [
+   [
+    "g++",
+    "-std=c++17",
+    "-O3",
+    "-shared",
+    "-fPIC",
+    "src/cross_sections/nodes.cpp",
+    "-o",
+    "data/cache/cross_sections/nodes.so"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/nodes.so"
+  ]
+ },
+ "stock_panel": {
+  "needs": [],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/panel.py"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/stocks/196301.npy",
+   "data/cache/cross_sections/stocks/196302.npy",
+   "data/cache/cross_sections/stocks/196303.npy",
+   "data/cache/cross_sections/stocks/196304.npy",
+   "data/cache/cross_sections/stocks/196305.npy",
+   "data/cache/cross_sections/stocks/196306.npy",
+   "data/cache/cross_sections/stocks/196307.npy",
+   "data/cache/cross_sections/stocks/196308.npy",
+   "data/cache/cross_sections/stocks/196309.npy",
+   "data/cache/cross_sections/stocks/196310.npy",
+   "data/cache/cross_sections/stocks/196311.npy",
+   "data/cache/cross_sections/stocks/196312.npy",
+   "data/cache/cross_sections/stocks/196401.npy",
+   "data/cache/cross_sections/stocks/196402.npy",
+   "data/cache/cross_sections/stocks/196403.npy",
+   "data/cache/cross_sections/stocks/196404.npy",
+   "data/cache/cross_sections/stocks/196405.npy",
+   "data/cache/cross_sections/stocks/196406.npy",
+   "data/cache/cross_sections/stocks/196407.npy",
+   "data/cache/cross_sections/stocks/196408.npy",
+   "data/cache/cross_sections/stocks/196409.npy",
+   "data/cache/cross_sections/stocks/196410.npy",
+   "data/cache/cross_sections/stocks/196411.npy",
+   "data/cache/cross_sections/stocks/196412.npy",
+   "data/cache/cross_sections/stocks/196501.npy",
+   "data/cache/cross_sections/stocks/196502.npy",
+   "data/cache/cross_sections/stocks/196503.npy",
+   "data/cache/cross_sections/stocks/196504.npy",
+   "data/cache/cross_sections/stocks/196505.npy",
+   "data/cache/cross_sections/stocks/196506.npy",
+   "data/cache/cross_sections/stocks/196507.npy",
+   "data/cache/cross_sections/stocks/196508.npy",
+   "data/cache/cross_sections/stocks/196509.npy",
+   "data/cache/cross_sections/stocks/196510.npy",
+   "data/cache/cross_sections/stocks/196511.npy",
+   "data/cache/cross_sections/stocks/196512.npy",
+   "data/cache/cross_sections/stocks/196601.npy",
+   "data/cache/cross_sections/stocks/196602.npy",
+   "data/cache/cross_sections/stocks/196603.npy",
+   "data/cache/cross_sections/stocks/196604.npy",
+   "data/cache/cross_sections/stocks/196605.npy",
+   "data/cache/cross_sections/stocks/196606.npy",
+   "data/cache/cross_sections/stocks/196607.npy",
+   "data/cache/cross_sections/stocks/196608.npy",
+   "data/cache/cross_sections/stocks/196609.npy",
+   "data/cache/cross_sections/stocks/196610.npy",
+   "data/cache/cross_sections/stocks/196611.npy",
+   "data/cache/cross_sections/stocks/196612.npy",
+   "data/cache/cross_sections/stocks/196701.npy",
+   "data/cache/cross_sections/stocks/196702.npy",
+   "data/cache/cross_sections/stocks/196703.npy",
+   "data/cache/cross_sections/stocks/196704.npy",
+   "data/cache/cross_sections/stocks/196705.npy",
+   "data/cache/cross_sections/stocks/196706.npy",
+   "data/cache/cross_sections/stocks/196707.npy",
+   "data/cache/cross_sections/stocks/196708.npy",
+   "data/cache/cross_sections/stocks/196709.npy",
+   "data/cache/cross_sections/stocks/196710.npy",
+   "data/cache/cross_sections/stocks/196711.npy",
+   "data/cache/cross_sections/stocks/196712.npy",
+   "data/cache/cross_sections/stocks/196801.npy",
+   "data/cache/cross_sections/stocks/196802.npy",
+   "data/cache/cross_sections/stocks/196803.npy",
+   "data/cache/cross_sections/stocks/196804.npy",
+   "data/cache/cross_sections/stocks/196805.npy",
+   "data/cache/cross_sections/stocks/196806.npy",
+   "data/cache/cross_sections/stocks/196807.npy",
+   "data/cache/cross_sections/stocks/196808.npy",
+   "data/cache/cross_sections/stocks/196809.npy",
+   "data/cache/cross_sections/stocks/196810.npy",
+   "data/cache/cross_sections/stocks/196811.npy",
+   "data/cache/cross_sections/stocks/196812.npy",
+   "data/cache/cross_sections/stocks/196901.npy",
+   "data/cache/cross_sections/stocks/196902.npy",
+   "data/cache/cross_sections/stocks/196903.npy",
+   "data/cache/cross_sections/stocks/196904.npy",
+   "data/cache/cross_sections/stocks/196905.npy",
+   "data/cache/cross_sections/stocks/196906.npy",
+   "data/cache/cross_sections/stocks/196907.npy",
+   "data/cache/cross_sections/stocks/196908.npy",
+   "data/cache/cross_sections/stocks/196909.npy",
+   "data/cache/cross_sections/stocks/196910.npy",
+   "data/cache/cross_sections/stocks/196911.npy",
+   "data/cache/cross_sections/stocks/196912.npy",
+   "data/cache/cross_sections/stocks/197001.npy",
+   "data/cache/cross_sections/stocks/197002.npy",
+   "data/cache/cross_sections/stocks/197003.npy",
+   "data/cache/cross_sections/stocks/197004.npy",
+   "data/cache/cross_sections/stocks/197005.npy",
+   "data/cache/cross_sections/stocks/197006.npy",
+   "data/cache/cross_sections/stocks/197007.npy",
+   "data/cache/cross_sections/stocks/197008.npy",
+   "data/cache/cross_sections/stocks/197009.npy",
+   "data/cache/cross_sections/stocks/197010.npy",
+   "data/cache/cross_sections/stocks/197011.npy",
+   "data/cache/cross_sections/stocks/197012.npy",
+   "data/cache/cross_sections/stocks/197101.npy",
+   "data/cache/cross_sections/stocks/197102.npy",
+   "data/cache/cross_sections/stocks/197103.npy",
+   "data/cache/cross_sections/stocks/197104.npy",
+   "data/cache/cross_sections/stocks/197105.npy",
+   "data/cache/cross_sections/stocks/197106.npy",
+   "data/cache/cross_sections/stocks/197107.npy",
+   "data/cache/cross_sections/stocks/197108.npy",
+   "data/cache/cross_sections/stocks/197109.npy",
+   "data/cache/cross_sections/stocks/197110.npy",
+   "data/cache/cross_sections/stocks/197111.npy",
+   "data/cache/cross_sections/stocks/197112.npy",
+   "data/cache/cross_sections/stocks/197201.npy",
+   "data/cache/cross_sections/stocks/197202.npy",
+   "data/cache/cross_sections/stocks/197203.npy",
+   "data/cache/cross_sections/stocks/197204.npy",
+   "data/cache/cross_sections/stocks/197205.npy",
+   "data/cache/cross_sections/stocks/197206.npy",
+   "data/cache/cross_sections/stocks/197207.npy",
+   "data/cache/cross_sections/stocks/197208.npy",
+   "data/cache/cross_sections/stocks/197209.npy",
+   "data/cache/cross_sections/stocks/197210.npy",
+   "data/cache/cross_sections/stocks/197211.npy",
+   "data/cache/cross_sections/stocks/197212.npy",
+   "data/cache/cross_sections/stocks/197301.npy",
+   "data/cache/cross_sections/stocks/197302.npy",
+   "data/cache/cross_sections/stocks/197303.npy",
+   "data/cache/cross_sections/stocks/197304.npy",
+   "data/cache/cross_sections/stocks/197305.npy",
+   "data/cache/cross_sections/stocks/197306.npy",
+   "data/cache/cross_sections/stocks/197307.npy",
+   "data/cache/cross_sections/stocks/197308.npy",
+   "data/cache/cross_sections/stocks/197309.npy",
+   "data/cache/cross_sections/stocks/197310.npy",
+   "data/cache/cross_sections/stocks/197311.npy",
+   "data/cache/cross_sections/stocks/197312.npy",
+   "data/cache/cross_sections/stocks/197401.npy",
+   "data/cache/cross_sections/stocks/197402.npy",
+   "data/cache/cross_sections/stocks/197403.npy",
+   "data/cache/cross_sections/stocks/197404.npy",
+   "data/cache/cross_sections/stocks/197405.npy",
+   "data/cache/cross_sections/stocks/197406.npy",
+   "data/cache/cross_sections/stocks/197407.npy",
+   "data/cache/cross_sections/stocks/197408.npy",
+   "data/cache/cross_sections/stocks/197409.npy",
+   "data/cache/cross_sections/stocks/197410.npy",
+   "data/cache/cross_sections/stocks/197411.npy",
+   "data/cache/cross_sections/stocks/197412.npy",
+   "data/cache/cross_sections/stocks/197501.npy",
+   "data/cache/cross_sections/stocks/197502.npy",
+   "data/cache/cross_sections/stocks/197503.npy",
+   "data/cache/cross_sections/stocks/197504.npy",
+   "data/cache/cross_sections/stocks/197505.npy",
+   "data/cache/cross_sections/stocks/197506.npy",
+   "data/cache/cross_sections/stocks/197507.npy",
+   "data/cache/cross_sections/stocks/197508.npy",
+   "data/cache/cross_sections/stocks/197509.npy",
+   "data/cache/cross_sections/stocks/197510.npy",
+   "data/cache/cross_sections/stocks/197511.npy",
+   "data/cache/cross_sections/stocks/197512.npy",
+   "data/cache/cross_sections/stocks/197601.npy",
+   "data/cache/cross_sections/stocks/197602.npy",
+   "data/cache/cross_sections/stocks/197603.npy",
+   "data/cache/cross_sections/stocks/197604.npy",
+   "data/cache/cross_sections/stocks/197605.npy",
+   "data/cache/cross_sections/stocks/197606.npy",
+   "data/cache/cross_sections/stocks/197607.npy",
+   "data/cache/cross_sections/stocks/197608.npy",
+   "data/cache/cross_sections/stocks/197609.npy",
+   "data/cache/cross_sections/stocks/197610.npy",
+   "data/cache/cross_sections/stocks/197611.npy",
+   "data/cache/cross_sections/stocks/197612.npy",
+   "data/cache/cross_sections/stocks/197701.npy",
+   "data/cache/cross_sections/stocks/197702.npy",
+   "data/cache/cross_sections/stocks/197703.npy",
+   "data/cache/cross_sections/stocks/197704.npy",
+   "data/cache/cross_sections/stocks/197705.npy",
+   "data/cache/cross_sections/stocks/197706.npy",
+   "data/cache/cross_sections/stocks/197707.npy",
+   "data/cache/cross_sections/stocks/197708.npy",
+   "data/cache/cross_sections/stocks/197709.npy",
+   "data/cache/cross_sections/stocks/197710.npy",
+   "data/cache/cross_sections/stocks/197711.npy",
+   "data/cache/cross_sections/stocks/197712.npy",
+   "data/cache/cross_sections/stocks/197801.npy",
+   "data/cache/cross_sections/stocks/197802.npy",
+   "data/cache/cross_sections/stocks/197803.npy",
+   "data/cache/cross_sections/stocks/197804.npy",
+   "data/cache/cross_sections/stocks/197805.npy",
+   "data/cache/cross_sections/stocks/197806.npy",
+   "data/cache/cross_sections/stocks/197807.npy",
+   "data/cache/cross_sections/stocks/197808.npy",
+   "data/cache/cross_sections/stocks/197809.npy",
+   "data/cache/cross_sections/stocks/197810.npy",
+   "data/cache/cross_sections/stocks/197811.npy",
+   "data/cache/cross_sections/stocks/197812.npy",
+   "data/cache/cross_sections/stocks/197901.npy",
+   "data/cache/cross_sections/stocks/197902.npy",
+   "data/cache/cross_sections/stocks/197903.npy",
+   "data/cache/cross_sections/stocks/197904.npy",
+   "data/cache/cross_sections/stocks/197905.npy",
+   "data/cache/cross_sections/stocks/197906.npy",
+   "data/cache/cross_sections/stocks/197907.npy",
+   "data/cache/cross_sections/stocks/197908.npy",
+   "data/cache/cross_sections/stocks/197909.npy",
+   "data/cache/cross_sections/stocks/197910.npy",
+   "data/cache/cross_sections/stocks/197911.npy",
+   "data/cache/cross_sections/stocks/197912.npy",
+   "data/cache/cross_sections/stocks/198001.npy",
+   "data/cache/cross_sections/stocks/198002.npy",
+   "data/cache/cross_sections/stocks/198003.npy",
+   "data/cache/cross_sections/stocks/198004.npy",
+   "data/cache/cross_sections/stocks/198005.npy",
+   "data/cache/cross_sections/stocks/198006.npy",
+   "data/cache/cross_sections/stocks/198007.npy",
+   "data/cache/cross_sections/stocks/198008.npy",
+   "data/cache/cross_sections/stocks/198009.npy",
+   "data/cache/cross_sections/stocks/198010.npy",
+   "data/cache/cross_sections/stocks/198011.npy",
+   "data/cache/cross_sections/stocks/198012.npy",
+   "data/cache/cross_sections/stocks/198101.npy",
+   "data/cache/cross_sections/stocks/198102.npy",
+   "data/cache/cross_sections/stocks/198103.npy",
+   "data/cache/cross_sections/stocks/198104.npy",
+   "data/cache/cross_sections/stocks/198105.npy",
+   "data/cache/cross_sections/stocks/198106.npy",
+   "data/cache/cross_sections/stocks/198107.npy",
+   "data/cache/cross_sections/stocks/198108.npy",
+   "data/cache/cross_sections/stocks/198109.npy",
+   "data/cache/cross_sections/stocks/198110.npy",
+   "data/cache/cross_sections/stocks/198111.npy",
+   "data/cache/cross_sections/stocks/198112.npy",
+   "data/cache/cross_sections/stocks/198201.npy",
+   "data/cache/cross_sections/stocks/198202.npy",
+   "data/cache/cross_sections/stocks/198203.npy",
+   "data/cache/cross_sections/stocks/198204.npy",
+   "data/cache/cross_sections/stocks/198205.npy",
+   "data/cache/cross_sections/stocks/198206.npy",
+   "data/cache/cross_sections/stocks/198207.npy",
+   "data/cache/cross_sections/stocks/198208.npy",
+   "data/cache/cross_sections/stocks/198209.npy",
+   "data/cache/cross_sections/stocks/198210.npy",
+   "data/cache/cross_sections/stocks/198211.npy",
+   "data/cache/cross_sections/stocks/198212.npy",
+   "data/cache/cross_sections/stocks/198301.npy",
+   "data/cache/cross_sections/stocks/198302.npy",
+   "data/cache/cross_sections/stocks/198303.npy",
+   "data/cache/cross_sections/stocks/198304.npy",
+   "data/cache/cross_sections/stocks/198305.npy",
+   "data/cache/cross_sections/stocks/198306.npy",
+   "data/cache/cross_sections/stocks/198307.npy",
+   "data/cache/cross_sections/stocks/198308.npy",
+   "data/cache/cross_sections/stocks/198309.npy",
+   "data/cache/cross_sections/stocks/198310.npy",
+   "data/cache/cross_sections/stocks/198311.npy",
+   "data/cache/cross_sections/stocks/198312.npy",
+   "data/cache/cross_sections/stocks/198401.npy",
+   "data/cache/cross_sections/stocks/198402.npy",
+   "data/cache/cross_sections/stocks/198403.npy",
+   "data/cache/cross_sections/stocks/198404.npy",
+   "data/cache/cross_sections/stocks/198405.npy",
+   "data/cache/cross_sections/stocks/198406.npy",
+   "data/cache/cross_sections/stocks/198407.npy",
+   "data/cache/cross_sections/stocks/198408.npy",
+   "data/cache/cross_sections/stocks/198409.npy",
+   "data/cache/cross_sections/stocks/198410.npy",
+   "data/cache/cross_sections/stocks/198411.npy",
+   "data/cache/cross_sections/stocks/198412.npy",
+   "data/cache/cross_sections/stocks/198501.npy",
+   "data/cache/cross_sections/stocks/198502.npy",
+   "data/cache/cross_sections/stocks/198503.npy",
+   "data/cache/cross_sections/stocks/198504.npy",
+   "data/cache/cross_sections/stocks/198505.npy",
+   "data/cache/cross_sections/stocks/198506.npy",
+   "data/cache/cross_sections/stocks/198507.npy",
+   "data/cache/cross_sections/stocks/198508.npy",
+   "data/cache/cross_sections/stocks/198509.npy",
+   "data/cache/cross_sections/stocks/198510.npy",
+   "data/cache/cross_sections/stocks/198511.npy",
+   "data/cache/cross_sections/stocks/198512.npy",
+   "data/cache/cross_sections/stocks/198601.npy",
+   "data/cache/cross_sections/stocks/198602.npy",
+   "data/cache/cross_sections/stocks/198603.npy",
+   "data/cache/cross_sections/stocks/198604.npy",
+   "data/cache/cross_sections/stocks/198605.npy",
+   "data/cache/cross_sections/stocks/198606.npy",
+   "data/cache/cross_sections/stocks/198607.npy",
+   "data/cache/cross_sections/stocks/198608.npy",
+   "data/cache/cross_sections/stocks/198609.npy",
+   "data/cache/cross_sections/stocks/198610.npy",
+   "data/cache/cross_sections/stocks/198611.npy",
+   "data/cache/cross_sections/stocks/198612.npy",
+   "data/cache/cross_sections/stocks/198701.npy",
+   "data/cache/cross_sections/stocks/198702.npy",
+   "data/cache/cross_sections/stocks/198703.npy",
+   "data/cache/cross_sections/stocks/198704.npy",
+   "data/cache/cross_sections/stocks/198705.npy",
+   "data/cache/cross_sections/stocks/198706.npy",
+   "data/cache/cross_sections/stocks/198707.npy",
+   "data/cache/cross_sections/stocks/198708.npy",
+   "data/cache/cross_sections/stocks/198709.npy",
+   "data/cache/cross_sections/stocks/198710.npy",
+   "data/cache/cross_sections/stocks/198711.npy",
+   "data/cache/cross_sections/stocks/198712.npy",
+   "data/cache/cross_sections/stocks/198801.npy",
+   "data/cache/cross_sections/stocks/198802.npy",
+   "data/cache/cross_sections/stocks/198803.npy",
+   "data/cache/cross_sections/stocks/198804.npy",
+   "data/cache/cross_sections/stocks/198805.npy",
+   "data/cache/cross_sections/stocks/198806.npy",
+   "data/cache/cross_sections/stocks/198807.npy",
+   "data/cache/cross_sections/stocks/198808.npy",
+   "data/cache/cross_sections/stocks/198809.npy",
+   "data/cache/cross_sections/stocks/198810.npy",
+   "data/cache/cross_sections/stocks/198811.npy",
+   "data/cache/cross_sections/stocks/198812.npy",
+   "data/cache/cross_sections/stocks/198901.npy",
+   "data/cache/cross_sections/stocks/198902.npy",
+   "data/cache/cross_sections/stocks/198903.npy",
+   "data/cache/cross_sections/stocks/198904.npy",
+   "data/cache/cross_sections/stocks/198905.npy",
+   "data/cache/cross_sections/stocks/198906.npy",
+   "data/cache/cross_sections/stocks/198907.npy",
+   "data/cache/cross_sections/stocks/198908.npy",
+   "data/cache/cross_sections/stocks/198909.npy",
+   "data/cache/cross_sections/stocks/198910.npy",
+   "data/cache/cross_sections/stocks/198911.npy",
+   "data/cache/cross_sections/stocks/198912.npy",
+   "data/cache/cross_sections/stocks/199001.npy",
+   "data/cache/cross_sections/stocks/199002.npy",
+   "data/cache/cross_sections/stocks/199003.npy",
+   "data/cache/cross_sections/stocks/199004.npy",
+   "data/cache/cross_sections/stocks/199005.npy",
+   "data/cache/cross_sections/stocks/199006.npy",
+   "data/cache/cross_sections/stocks/199007.npy",
+   "data/cache/cross_sections/stocks/199008.npy",
+   "data/cache/cross_sections/stocks/199009.npy",
+   "data/cache/cross_sections/stocks/199010.npy",
+   "data/cache/cross_sections/stocks/199011.npy",
+   "data/cache/cross_sections/stocks/199012.npy",
+   "data/cache/cross_sections/stocks/199101.npy",
+   "data/cache/cross_sections/stocks/199102.npy",
+   "data/cache/cross_sections/stocks/199103.npy",
+   "data/cache/cross_sections/stocks/199104.npy",
+   "data/cache/cross_sections/stocks/199105.npy",
+   "data/cache/cross_sections/stocks/199106.npy",
+   "data/cache/cross_sections/stocks/199107.npy",
+   "data/cache/cross_sections/stocks/199108.npy",
+   "data/cache/cross_sections/stocks/199109.npy",
+   "data/cache/cross_sections/stocks/199110.npy",
+   "data/cache/cross_sections/stocks/199111.npy",
+   "data/cache/cross_sections/stocks/199112.npy",
+   "data/cache/cross_sections/stocks/199201.npy",
+   "data/cache/cross_sections/stocks/199202.npy",
+   "data/cache/cross_sections/stocks/199203.npy",
+   "data/cache/cross_sections/stocks/199204.npy",
+   "data/cache/cross_sections/stocks/199205.npy",
+   "data/cache/cross_sections/stocks/199206.npy",
+   "data/cache/cross_sections/stocks/199207.npy",
+   "data/cache/cross_sections/stocks/199208.npy",
+   "data/cache/cross_sections/stocks/199209.npy",
+   "data/cache/cross_sections/stocks/199210.npy",
+   "data/cache/cross_sections/stocks/199211.npy",
+   "data/cache/cross_sections/stocks/199212.npy",
+   "data/cache/cross_sections/stocks/199301.npy",
+   "data/cache/cross_sections/stocks/199302.npy",
+   "data/cache/cross_sections/stocks/199303.npy",
+   "data/cache/cross_sections/stocks/199304.npy",
+   "data/cache/cross_sections/stocks/199305.npy",
+   "data/cache/cross_sections/stocks/199306.npy",
+   "data/cache/cross_sections/stocks/199307.npy",
+   "data/cache/cross_sections/stocks/199308.npy",
+   "data/cache/cross_sections/stocks/199309.npy",
+   "data/cache/cross_sections/stocks/199310.npy",
+   "data/cache/cross_sections/stocks/199311.npy",
+   "data/cache/cross_sections/stocks/199312.npy",
+   "data/cache/cross_sections/stocks/199401.npy",
+   "data/cache/cross_sections/stocks/199402.npy",
+   "data/cache/cross_sections/stocks/199403.npy",
+   "data/cache/cross_sections/stocks/199404.npy",
+   "data/cache/cross_sections/stocks/199405.npy",
+   "data/cache/cross_sections/stocks/199406.npy",
+   "data/cache/cross_sections/stocks/199407.npy",
+   "data/cache/cross_sections/stocks/199408.npy",
+   "data/cache/cross_sections/stocks/199409.npy",
+   "data/cache/cross_sections/stocks/199410.npy",
+   "data/cache/cross_sections/stocks/199411.npy",
+   "data/cache/cross_sections/stocks/199412.npy",
+   "data/cache/cross_sections/stocks/199501.npy",
+   "data/cache/cross_sections/stocks/199502.npy",
+   "data/cache/cross_sections/stocks/199503.npy",
+   "data/cache/cross_sections/stocks/199504.npy",
+   "data/cache/cross_sections/stocks/199505.npy",
+   "data/cache/cross_sections/stocks/199506.npy",
+   "data/cache/cross_sections/stocks/199507.npy",
+   "data/cache/cross_sections/stocks/199508.npy",
+   "data/cache/cross_sections/stocks/199509.npy",
+   "data/cache/cross_sections/stocks/199510.npy",
+   "data/cache/cross_sections/stocks/199511.npy",
+   "data/cache/cross_sections/stocks/199512.npy",
+   "data/cache/cross_sections/stocks/199601.npy",
+   "data/cache/cross_sections/stocks/199602.npy",
+   "data/cache/cross_sections/stocks/199603.npy",
+   "data/cache/cross_sections/stocks/199604.npy",
+   "data/cache/cross_sections/stocks/199605.npy",
+   "data/cache/cross_sections/stocks/199606.npy",
+   "data/cache/cross_sections/stocks/199607.npy",
+   "data/cache/cross_sections/stocks/199608.npy",
+   "data/cache/cross_sections/stocks/199609.npy",
+   "data/cache/cross_sections/stocks/199610.npy",
+   "data/cache/cross_sections/stocks/199611.npy",
+   "data/cache/cross_sections/stocks/199612.npy",
+   "data/cache/cross_sections/stocks/199701.npy",
+   "data/cache/cross_sections/stocks/199702.npy",
+   "data/cache/cross_sections/stocks/199703.npy",
+   "data/cache/cross_sections/stocks/199704.npy",
+   "data/cache/cross_sections/stocks/199705.npy",
+   "data/cache/cross_sections/stocks/199706.npy",
+   "data/cache/cross_sections/stocks/199707.npy",
+   "data/cache/cross_sections/stocks/199708.npy",
+   "data/cache/cross_sections/stocks/199709.npy",
+   "data/cache/cross_sections/stocks/199710.npy",
+   "data/cache/cross_sections/stocks/199711.npy",
+   "data/cache/cross_sections/stocks/199712.npy",
+   "data/cache/cross_sections/stocks/199801.npy",
+   "data/cache/cross_sections/stocks/199802.npy",
+   "data/cache/cross_sections/stocks/199803.npy",
+   "data/cache/cross_sections/stocks/199804.npy",
+   "data/cache/cross_sections/stocks/199805.npy",
+   "data/cache/cross_sections/stocks/199806.npy",
+   "data/cache/cross_sections/stocks/199807.npy",
+   "data/cache/cross_sections/stocks/199808.npy",
+   "data/cache/cross_sections/stocks/199809.npy",
+   "data/cache/cross_sections/stocks/199810.npy",
+   "data/cache/cross_sections/stocks/199811.npy",
+   "data/cache/cross_sections/stocks/199812.npy",
+   "data/cache/cross_sections/stocks/199901.npy",
+   "data/cache/cross_sections/stocks/199902.npy",
+   "data/cache/cross_sections/stocks/199903.npy",
+   "data/cache/cross_sections/stocks/199904.npy",
+   "data/cache/cross_sections/stocks/199905.npy",
+   "data/cache/cross_sections/stocks/199906.npy",
+   "data/cache/cross_sections/stocks/199907.npy",
+   "data/cache/cross_sections/stocks/199908.npy",
+   "data/cache/cross_sections/stocks/199909.npy",
+   "data/cache/cross_sections/stocks/199910.npy",
+   "data/cache/cross_sections/stocks/199911.npy",
+   "data/cache/cross_sections/stocks/199912.npy",
+   "data/cache/cross_sections/stocks/200001.npy",
+   "data/cache/cross_sections/stocks/200002.npy",
+   "data/cache/cross_sections/stocks/200003.npy",
+   "data/cache/cross_sections/stocks/200004.npy",
+   "data/cache/cross_sections/stocks/200005.npy",
+   "data/cache/cross_sections/stocks/200006.npy",
+   "data/cache/cross_sections/stocks/200007.npy",
+   "data/cache/cross_sections/stocks/200008.npy",
+   "data/cache/cross_sections/stocks/200009.npy",
+   "data/cache/cross_sections/stocks/200010.npy",
+   "data/cache/cross_sections/stocks/200011.npy",
+   "data/cache/cross_sections/stocks/200012.npy",
+   "data/cache/cross_sections/stocks/200101.npy",
+   "data/cache/cross_sections/stocks/200102.npy",
+   "data/cache/cross_sections/stocks/200103.npy",
+   "data/cache/cross_sections/stocks/200104.npy",
+   "data/cache/cross_sections/stocks/200105.npy",
+   "data/cache/cross_sections/stocks/200106.npy",
+   "data/cache/cross_sections/stocks/200107.npy",
+   "data/cache/cross_sections/stocks/200108.npy",
+   "data/cache/cross_sections/stocks/200109.npy",
+   "data/cache/cross_sections/stocks/200110.npy",
+   "data/cache/cross_sections/stocks/200111.npy",
+   "data/cache/cross_sections/stocks/200112.npy",
+   "data/cache/cross_sections/stocks/200201.npy",
+   "data/cache/cross_sections/stocks/200202.npy",
+   "data/cache/cross_sections/stocks/200203.npy",
+   "data/cache/cross_sections/stocks/200204.npy",
+   "data/cache/cross_sections/stocks/200205.npy",
+   "data/cache/cross_sections/stocks/200206.npy",
+   "data/cache/cross_sections/stocks/200207.npy",
+   "data/cache/cross_sections/stocks/200208.npy",
+   "data/cache/cross_sections/stocks/200209.npy",
+   "data/cache/cross_sections/stocks/200210.npy",
+   "data/cache/cross_sections/stocks/200211.npy",
+   "data/cache/cross_sections/stocks/200212.npy",
+   "data/cache/cross_sections/stocks/200301.npy",
+   "data/cache/cross_sections/stocks/200302.npy",
+   "data/cache/cross_sections/stocks/200303.npy",
+   "data/cache/cross_sections/stocks/200304.npy",
+   "data/cache/cross_sections/stocks/200305.npy",
+   "data/cache/cross_sections/stocks/200306.npy",
+   "data/cache/cross_sections/stocks/200307.npy",
+   "data/cache/cross_sections/stocks/200308.npy",
+   "data/cache/cross_sections/stocks/200309.npy",
+   "data/cache/cross_sections/stocks/200310.npy",
+   "data/cache/cross_sections/stocks/200311.npy",
+   "data/cache/cross_sections/stocks/200312.npy",
+   "data/cache/cross_sections/stocks/200401.npy",
+   "data/cache/cross_sections/stocks/200402.npy",
+   "data/cache/cross_sections/stocks/200403.npy",
+   "data/cache/cross_sections/stocks/200404.npy",
+   "data/cache/cross_sections/stocks/200405.npy",
+   "data/cache/cross_sections/stocks/200406.npy",
+   "data/cache/cross_sections/stocks/200407.npy",
+   "data/cache/cross_sections/stocks/200408.npy",
+   "data/cache/cross_sections/stocks/200409.npy",
+   "data/cache/cross_sections/stocks/200410.npy",
+   "data/cache/cross_sections/stocks/200411.npy",
+   "data/cache/cross_sections/stocks/200412.npy",
+   "data/cache/cross_sections/stocks/200501.npy",
+   "data/cache/cross_sections/stocks/200502.npy",
+   "data/cache/cross_sections/stocks/200503.npy",
+   "data/cache/cross_sections/stocks/200504.npy",
+   "data/cache/cross_sections/stocks/200505.npy",
+   "data/cache/cross_sections/stocks/200506.npy",
+   "data/cache/cross_sections/stocks/200507.npy",
+   "data/cache/cross_sections/stocks/200508.npy",
+   "data/cache/cross_sections/stocks/200509.npy",
+   "data/cache/cross_sections/stocks/200510.npy",
+   "data/cache/cross_sections/stocks/200511.npy",
+   "data/cache/cross_sections/stocks/200512.npy",
+   "data/cache/cross_sections/stocks/200601.npy",
+   "data/cache/cross_sections/stocks/200602.npy",
+   "data/cache/cross_sections/stocks/200603.npy",
+   "data/cache/cross_sections/stocks/200604.npy",
+   "data/cache/cross_sections/stocks/200605.npy",
+   "data/cache/cross_sections/stocks/200606.npy",
+   "data/cache/cross_sections/stocks/200607.npy",
+   "data/cache/cross_sections/stocks/200608.npy",
+   "data/cache/cross_sections/stocks/200609.npy",
+   "data/cache/cross_sections/stocks/200610.npy",
+   "data/cache/cross_sections/stocks/200611.npy",
+   "data/cache/cross_sections/stocks/200612.npy",
+   "data/cache/cross_sections/stocks/200701.npy",
+   "data/cache/cross_sections/stocks/200702.npy",
+   "data/cache/cross_sections/stocks/200703.npy",
+   "data/cache/cross_sections/stocks/200704.npy",
+   "data/cache/cross_sections/stocks/200705.npy",
+   "data/cache/cross_sections/stocks/200706.npy",
+   "data/cache/cross_sections/stocks/200707.npy",
+   "data/cache/cross_sections/stocks/200708.npy",
+   "data/cache/cross_sections/stocks/200709.npy",
+   "data/cache/cross_sections/stocks/200710.npy",
+   "data/cache/cross_sections/stocks/200711.npy",
+   "data/cache/cross_sections/stocks/200712.npy",
+   "data/cache/cross_sections/stocks/200801.npy",
+   "data/cache/cross_sections/stocks/200802.npy",
+   "data/cache/cross_sections/stocks/200803.npy",
+   "data/cache/cross_sections/stocks/200804.npy",
+   "data/cache/cross_sections/stocks/200805.npy",
+   "data/cache/cross_sections/stocks/200806.npy",
+   "data/cache/cross_sections/stocks/200807.npy",
+   "data/cache/cross_sections/stocks/200808.npy",
+   "data/cache/cross_sections/stocks/200809.npy",
+   "data/cache/cross_sections/stocks/200810.npy",
+   "data/cache/cross_sections/stocks/200811.npy",
+   "data/cache/cross_sections/stocks/200812.npy",
+   "data/cache/cross_sections/stocks/200901.npy",
+   "data/cache/cross_sections/stocks/200902.npy",
+   "data/cache/cross_sections/stocks/200903.npy",
+   "data/cache/cross_sections/stocks/200904.npy",
+   "data/cache/cross_sections/stocks/200905.npy",
+   "data/cache/cross_sections/stocks/200906.npy",
+   "data/cache/cross_sections/stocks/200907.npy",
+   "data/cache/cross_sections/stocks/200908.npy",
+   "data/cache/cross_sections/stocks/200909.npy",
+   "data/cache/cross_sections/stocks/200910.npy",
+   "data/cache/cross_sections/stocks/200911.npy",
+   "data/cache/cross_sections/stocks/200912.npy",
+   "data/cache/cross_sections/stocks/201001.npy",
+   "data/cache/cross_sections/stocks/201002.npy",
+   "data/cache/cross_sections/stocks/201003.npy",
+   "data/cache/cross_sections/stocks/201004.npy",
+   "data/cache/cross_sections/stocks/201005.npy",
+   "data/cache/cross_sections/stocks/201006.npy",
+   "data/cache/cross_sections/stocks/201007.npy",
+   "data/cache/cross_sections/stocks/201008.npy",
+   "data/cache/cross_sections/stocks/201009.npy",
+   "data/cache/cross_sections/stocks/201010.npy",
+   "data/cache/cross_sections/stocks/201011.npy",
+   "data/cache/cross_sections/stocks/201012.npy",
+   "data/cache/cross_sections/stocks/201101.npy",
+   "data/cache/cross_sections/stocks/201102.npy",
+   "data/cache/cross_sections/stocks/201103.npy",
+   "data/cache/cross_sections/stocks/201104.npy",
+   "data/cache/cross_sections/stocks/201105.npy",
+   "data/cache/cross_sections/stocks/201106.npy",
+   "data/cache/cross_sections/stocks/201107.npy",
+   "data/cache/cross_sections/stocks/201108.npy",
+   "data/cache/cross_sections/stocks/201109.npy",
+   "data/cache/cross_sections/stocks/201110.npy",
+   "data/cache/cross_sections/stocks/201111.npy",
+   "data/cache/cross_sections/stocks/201112.npy",
+   "data/cache/cross_sections/stocks/201201.npy",
+   "data/cache/cross_sections/stocks/201202.npy",
+   "data/cache/cross_sections/stocks/201203.npy",
+   "data/cache/cross_sections/stocks/201204.npy",
+   "data/cache/cross_sections/stocks/201205.npy",
+   "data/cache/cross_sections/stocks/201206.npy",
+   "data/cache/cross_sections/stocks/201207.npy",
+   "data/cache/cross_sections/stocks/201208.npy",
+   "data/cache/cross_sections/stocks/201209.npy",
+   "data/cache/cross_sections/stocks/201210.npy",
+   "data/cache/cross_sections/stocks/201211.npy",
+   "data/cache/cross_sections/stocks/201212.npy",
+   "data/cache/cross_sections/stocks/201301.npy",
+   "data/cache/cross_sections/stocks/201302.npy",
+   "data/cache/cross_sections/stocks/201303.npy",
+   "data/cache/cross_sections/stocks/201304.npy",
+   "data/cache/cross_sections/stocks/201305.npy",
+   "data/cache/cross_sections/stocks/201306.npy",
+   "data/cache/cross_sections/stocks/201307.npy",
+   "data/cache/cross_sections/stocks/201308.npy",
+   "data/cache/cross_sections/stocks/201309.npy",
+   "data/cache/cross_sections/stocks/201310.npy",
+   "data/cache/cross_sections/stocks/201311.npy",
+   "data/cache/cross_sections/stocks/201312.npy",
+   "data/cache/cross_sections/stocks/201401.npy",
+   "data/cache/cross_sections/stocks/201402.npy",
+   "data/cache/cross_sections/stocks/201403.npy",
+   "data/cache/cross_sections/stocks/201404.npy",
+   "data/cache/cross_sections/stocks/201405.npy",
+   "data/cache/cross_sections/stocks/201406.npy",
+   "data/cache/cross_sections/stocks/201407.npy",
+   "data/cache/cross_sections/stocks/201408.npy",
+   "data/cache/cross_sections/stocks/201409.npy",
+   "data/cache/cross_sections/stocks/201410.npy",
+   "data/cache/cross_sections/stocks/201411.npy",
+   "data/cache/cross_sections/stocks/201412.npy",
+   "data/cache/cross_sections/stocks/201501.npy",
+   "data/cache/cross_sections/stocks/201502.npy",
+   "data/cache/cross_sections/stocks/201503.npy",
+   "data/cache/cross_sections/stocks/201504.npy",
+   "data/cache/cross_sections/stocks/201505.npy",
+   "data/cache/cross_sections/stocks/201506.npy",
+   "data/cache/cross_sections/stocks/201507.npy",
+   "data/cache/cross_sections/stocks/201508.npy",
+   "data/cache/cross_sections/stocks/201509.npy",
+   "data/cache/cross_sections/stocks/201510.npy",
+   "data/cache/cross_sections/stocks/201511.npy",
+   "data/cache/cross_sections/stocks/201512.npy",
+   "data/cache/cross_sections/stocks/201601.npy",
+   "data/cache/cross_sections/stocks/201602.npy",
+   "data/cache/cross_sections/stocks/201603.npy",
+   "data/cache/cross_sections/stocks/201604.npy",
+   "data/cache/cross_sections/stocks/201605.npy",
+   "data/cache/cross_sections/stocks/201606.npy",
+   "data/cache/cross_sections/stocks/201607.npy",
+   "data/cache/cross_sections/stocks/201608.npy",
+   "data/cache/cross_sections/stocks/201609.npy",
+   "data/cache/cross_sections/stocks/201610.npy",
+   "data/cache/cross_sections/stocks/201611.npy",
+   "data/cache/cross_sections/stocks/201612.npy"
+  ]
+ },
+ "nodes_01": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "1"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g01/checked",
+   "data/cache/cross_sections/g01/tree.bin",
+   "data/cache/cross_sections/g01/tree_composition.npz",
+   "data/cache/cross_sections/g01/ts32.bin",
+   "data/cache/cross_sections/g01/ts32_composition.npz",
+   "data/cache/cross_sections/g01/ts64.bin",
+   "data/cache/cross_sections/g01/ts64_composition.npz",
+   "data/cache/cross_sections/g01/verified"
+  ]
+ },
+ "fit_01": {
+  "needs": [
+   "nodes_01"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "1"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g01/nointer_grid.csv",
+   "data/cache/cross_sections/g01/nointer_weights.csv",
+   "data/cache/cross_sections/g01/tree_grid.csv",
+   "data/cache/cross_sections/g01/tree_weights.csv",
+   "data/cache/cross_sections/g01/ts32_grid.csv",
+   "data/cache/cross_sections/g01/ts32_weights.csv",
+   "data/cache/cross_sections/g01/ts64_grid.csv",
+   "data/cache/cross_sections/g01/ts64_weights.csv",
+   "data/cache/cross_sections/g01/vtree_grid.csv",
+   "data/cache/cross_sections/g01/vtree_weights.csv"
+  ]
+ },
+ "nodes_02": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "2"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g02/checked",
+   "data/cache/cross_sections/g02/tree.bin",
+   "data/cache/cross_sections/g02/tree_composition.npz",
+   "data/cache/cross_sections/g02/ts32.bin",
+   "data/cache/cross_sections/g02/ts32_composition.npz",
+   "data/cache/cross_sections/g02/ts64.bin",
+   "data/cache/cross_sections/g02/ts64_composition.npz",
+   "data/cache/cross_sections/g02/verified"
+  ]
+ },
+ "fit_02": {
+  "needs": [
+   "nodes_02"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "2"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g02/nointer_grid.csv",
+   "data/cache/cross_sections/g02/nointer_weights.csv",
+   "data/cache/cross_sections/g02/tree_grid.csv",
+   "data/cache/cross_sections/g02/tree_weights.csv",
+   "data/cache/cross_sections/g02/ts32_grid.csv",
+   "data/cache/cross_sections/g02/ts32_weights.csv",
+   "data/cache/cross_sections/g02/ts64_grid.csv",
+   "data/cache/cross_sections/g02/ts64_weights.csv",
+   "data/cache/cross_sections/g02/vtree_grid.csv",
+   "data/cache/cross_sections/g02/vtree_weights.csv"
+  ]
+ },
+ "nodes_03": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "3"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g03/checked",
+   "data/cache/cross_sections/g03/tree.bin",
+   "data/cache/cross_sections/g03/tree_composition.npz",
+   "data/cache/cross_sections/g03/ts32.bin",
+   "data/cache/cross_sections/g03/ts32_composition.npz",
+   "data/cache/cross_sections/g03/ts64.bin",
+   "data/cache/cross_sections/g03/ts64_composition.npz",
+   "data/cache/cross_sections/g03/verified"
+  ]
+ },
+ "fit_03": {
+  "needs": [
+   "nodes_03"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "3"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g03/nointer_grid.csv",
+   "data/cache/cross_sections/g03/nointer_weights.csv",
+   "data/cache/cross_sections/g03/tree_grid.csv",
+   "data/cache/cross_sections/g03/tree_weights.csv",
+   "data/cache/cross_sections/g03/ts32_grid.csv",
+   "data/cache/cross_sections/g03/ts32_weights.csv",
+   "data/cache/cross_sections/g03/ts64_grid.csv",
+   "data/cache/cross_sections/g03/ts64_weights.csv",
+   "data/cache/cross_sections/g03/vtree_grid.csv",
+   "data/cache/cross_sections/g03/vtree_weights.csv"
+  ]
+ },
+ "nodes_04": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "4"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g04/checked",
+   "data/cache/cross_sections/g04/tree.bin",
+   "data/cache/cross_sections/g04/tree_composition.npz",
+   "data/cache/cross_sections/g04/ts32.bin",
+   "data/cache/cross_sections/g04/ts32_composition.npz",
+   "data/cache/cross_sections/g04/ts64.bin",
+   "data/cache/cross_sections/g04/ts64_composition.npz",
+   "data/cache/cross_sections/g04/verified"
+  ]
+ },
+ "fit_04": {
+  "needs": [
+   "nodes_04"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "4"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g04/nointer_grid.csv",
+   "data/cache/cross_sections/g04/nointer_weights.csv",
+   "data/cache/cross_sections/g04/tree_grid.csv",
+   "data/cache/cross_sections/g04/tree_weights.csv",
+   "data/cache/cross_sections/g04/ts32_grid.csv",
+   "data/cache/cross_sections/g04/ts32_weights.csv",
+   "data/cache/cross_sections/g04/ts64_grid.csv",
+   "data/cache/cross_sections/g04/ts64_weights.csv",
+   "data/cache/cross_sections/g04/vtree_grid.csv",
+   "data/cache/cross_sections/g04/vtree_weights.csv"
+  ]
+ },
+ "nodes_05": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "5"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g05/checked",
+   "data/cache/cross_sections/g05/tree.bin",
+   "data/cache/cross_sections/g05/tree_composition.npz",
+   "data/cache/cross_sections/g05/ts32.bin",
+   "data/cache/cross_sections/g05/ts32_composition.npz",
+   "data/cache/cross_sections/g05/ts64.bin",
+   "data/cache/cross_sections/g05/ts64_composition.npz",
+   "data/cache/cross_sections/g05/verified"
+  ]
+ },
+ "fit_05": {
+  "needs": [
+   "nodes_05"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "5"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g05/nointer_grid.csv",
+   "data/cache/cross_sections/g05/nointer_weights.csv",
+   "data/cache/cross_sections/g05/tree_grid.csv",
+   "data/cache/cross_sections/g05/tree_weights.csv",
+   "data/cache/cross_sections/g05/ts32_grid.csv",
+   "data/cache/cross_sections/g05/ts32_weights.csv",
+   "data/cache/cross_sections/g05/ts64_grid.csv",
+   "data/cache/cross_sections/g05/ts64_weights.csv",
+   "data/cache/cross_sections/g05/vtree_grid.csv",
+   "data/cache/cross_sections/g05/vtree_weights.csv"
+  ]
+ },
+ "nodes_06": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "6"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g06/checked",
+   "data/cache/cross_sections/g06/tree.bin",
+   "data/cache/cross_sections/g06/tree_composition.npz",
+   "data/cache/cross_sections/g06/ts32.bin",
+   "data/cache/cross_sections/g06/ts32_composition.npz",
+   "data/cache/cross_sections/g06/ts64.bin",
+   "data/cache/cross_sections/g06/ts64_composition.npz",
+   "data/cache/cross_sections/g06/verified"
+  ]
+ },
+ "fit_06": {
+  "needs": [
+   "nodes_06"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "6"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g06/nointer_grid.csv",
+   "data/cache/cross_sections/g06/nointer_weights.csv",
+   "data/cache/cross_sections/g06/tree_grid.csv",
+   "data/cache/cross_sections/g06/tree_weights.csv",
+   "data/cache/cross_sections/g06/ts32_grid.csv",
+   "data/cache/cross_sections/g06/ts32_weights.csv",
+   "data/cache/cross_sections/g06/ts64_grid.csv",
+   "data/cache/cross_sections/g06/ts64_weights.csv",
+   "data/cache/cross_sections/g06/vtree_grid.csv",
+   "data/cache/cross_sections/g06/vtree_weights.csv"
+  ]
+ },
+ "nodes_07": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "7"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g07/checked",
+   "data/cache/cross_sections/g07/tree.bin",
+   "data/cache/cross_sections/g07/tree_composition.npz",
+   "data/cache/cross_sections/g07/ts32.bin",
+   "data/cache/cross_sections/g07/ts32_composition.npz",
+   "data/cache/cross_sections/g07/ts64.bin",
+   "data/cache/cross_sections/g07/ts64_composition.npz",
+   "data/cache/cross_sections/g07/verified"
+  ]
+ },
+ "fit_07": {
+  "needs": [
+   "nodes_07"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "7"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g07/nointer_grid.csv",
+   "data/cache/cross_sections/g07/nointer_weights.csv",
+   "data/cache/cross_sections/g07/tree_grid.csv",
+   "data/cache/cross_sections/g07/tree_weights.csv",
+   "data/cache/cross_sections/g07/ts32_grid.csv",
+   "data/cache/cross_sections/g07/ts32_weights.csv",
+   "data/cache/cross_sections/g07/ts64_grid.csv",
+   "data/cache/cross_sections/g07/ts64_weights.csv",
+   "data/cache/cross_sections/g07/vtree_grid.csv",
+   "data/cache/cross_sections/g07/vtree_weights.csv"
+  ]
+ },
+ "nodes_08": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "8"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g08/checked",
+   "data/cache/cross_sections/g08/tree.bin",
+   "data/cache/cross_sections/g08/tree_composition.npz",
+   "data/cache/cross_sections/g08/ts32.bin",
+   "data/cache/cross_sections/g08/ts32_composition.npz",
+   "data/cache/cross_sections/g08/ts64.bin",
+   "data/cache/cross_sections/g08/ts64_composition.npz",
+   "data/cache/cross_sections/g08/verified"
+  ]
+ },
+ "fit_08": {
+  "needs": [
+   "nodes_08"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "8"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g08/nointer_grid.csv",
+   "data/cache/cross_sections/g08/nointer_weights.csv",
+   "data/cache/cross_sections/g08/tree_grid.csv",
+   "data/cache/cross_sections/g08/tree_weights.csv",
+   "data/cache/cross_sections/g08/ts32_grid.csv",
+   "data/cache/cross_sections/g08/ts32_weights.csv",
+   "data/cache/cross_sections/g08/ts64_grid.csv",
+   "data/cache/cross_sections/g08/ts64_weights.csv",
+   "data/cache/cross_sections/g08/vtree_grid.csv",
+   "data/cache/cross_sections/g08/vtree_weights.csv"
+  ]
+ },
+ "nodes_09": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "9"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g09/checked",
+   "data/cache/cross_sections/g09/tree.bin",
+   "data/cache/cross_sections/g09/tree_composition.npz",
+   "data/cache/cross_sections/g09/ts32.bin",
+   "data/cache/cross_sections/g09/ts32_composition.npz",
+   "data/cache/cross_sections/g09/ts64.bin",
+   "data/cache/cross_sections/g09/ts64_composition.npz",
+   "data/cache/cross_sections/g09/verified"
+  ]
+ },
+ "fit_09": {
+  "needs": [
+   "nodes_09"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "9"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g09/nointer_grid.csv",
+   "data/cache/cross_sections/g09/nointer_weights.csv",
+   "data/cache/cross_sections/g09/tree_grid.csv",
+   "data/cache/cross_sections/g09/tree_weights.csv",
+   "data/cache/cross_sections/g09/ts32_grid.csv",
+   "data/cache/cross_sections/g09/ts32_weights.csv",
+   "data/cache/cross_sections/g09/ts64_grid.csv",
+   "data/cache/cross_sections/g09/ts64_weights.csv",
+   "data/cache/cross_sections/g09/vtree_grid.csv",
+   "data/cache/cross_sections/g09/vtree_weights.csv"
+  ]
+ },
+ "nodes_10": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "10"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g10/checked",
+   "data/cache/cross_sections/g10/tree.bin",
+   "data/cache/cross_sections/g10/tree_composition.npz",
+   "data/cache/cross_sections/g10/ts32.bin",
+   "data/cache/cross_sections/g10/ts32_composition.npz",
+   "data/cache/cross_sections/g10/ts64.bin",
+   "data/cache/cross_sections/g10/ts64_composition.npz",
+   "data/cache/cross_sections/g10/verified"
+  ]
+ },
+ "fit_10": {
+  "needs": [
+   "nodes_10"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "10"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g10/nointer_grid.csv",
+   "data/cache/cross_sections/g10/nointer_weights.csv",
+   "data/cache/cross_sections/g10/tree_grid.csv",
+   "data/cache/cross_sections/g10/tree_weights.csv",
+   "data/cache/cross_sections/g10/ts32_grid.csv",
+   "data/cache/cross_sections/g10/ts32_weights.csv",
+   "data/cache/cross_sections/g10/ts64_grid.csv",
+   "data/cache/cross_sections/g10/ts64_weights.csv",
+   "data/cache/cross_sections/g10/vtree_grid.csv",
+   "data/cache/cross_sections/g10/vtree_weights.csv"
+  ]
+ },
+ "nodes_11": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "11"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g11/checked",
+   "data/cache/cross_sections/g11/tree.bin",
+   "data/cache/cross_sections/g11/tree_composition.npz",
+   "data/cache/cross_sections/g11/ts32.bin",
+   "data/cache/cross_sections/g11/ts32_composition.npz",
+   "data/cache/cross_sections/g11/ts64.bin",
+   "data/cache/cross_sections/g11/ts64_composition.npz",
+   "data/cache/cross_sections/g11/verified"
+  ]
+ },
+ "fit_11": {
+  "needs": [
+   "nodes_11"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "11"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g11/nointer_grid.csv",
+   "data/cache/cross_sections/g11/nointer_weights.csv",
+   "data/cache/cross_sections/g11/tree_grid.csv",
+   "data/cache/cross_sections/g11/tree_weights.csv",
+   "data/cache/cross_sections/g11/ts32_grid.csv",
+   "data/cache/cross_sections/g11/ts32_weights.csv",
+   "data/cache/cross_sections/g11/ts64_grid.csv",
+   "data/cache/cross_sections/g11/ts64_weights.csv",
+   "data/cache/cross_sections/g11/vtree_grid.csv",
+   "data/cache/cross_sections/g11/vtree_weights.csv"
+  ]
+ },
+ "nodes_12": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "12"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g12/checked",
+   "data/cache/cross_sections/g12/tree.bin",
+   "data/cache/cross_sections/g12/tree_composition.npz",
+   "data/cache/cross_sections/g12/ts32.bin",
+   "data/cache/cross_sections/g12/ts32_composition.npz",
+   "data/cache/cross_sections/g12/ts64.bin",
+   "data/cache/cross_sections/g12/ts64_composition.npz",
+   "data/cache/cross_sections/g12/verified"
+  ]
+ },
+ "fit_12": {
+  "needs": [
+   "nodes_12"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "12"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g12/nointer_grid.csv",
+   "data/cache/cross_sections/g12/nointer_weights.csv",
+   "data/cache/cross_sections/g12/tree_grid.csv",
+   "data/cache/cross_sections/g12/tree_weights.csv",
+   "data/cache/cross_sections/g12/ts32_grid.csv",
+   "data/cache/cross_sections/g12/ts32_weights.csv",
+   "data/cache/cross_sections/g12/ts64_grid.csv",
+   "data/cache/cross_sections/g12/ts64_weights.csv",
+   "data/cache/cross_sections/g12/vtree_grid.csv",
+   "data/cache/cross_sections/g12/vtree_weights.csv"
+  ]
+ },
+ "nodes_13": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "13"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g13/checked",
+   "data/cache/cross_sections/g13/tree.bin",
+   "data/cache/cross_sections/g13/tree_composition.npz",
+   "data/cache/cross_sections/g13/ts32.bin",
+   "data/cache/cross_sections/g13/ts32_composition.npz",
+   "data/cache/cross_sections/g13/ts64.bin",
+   "data/cache/cross_sections/g13/ts64_composition.npz",
+   "data/cache/cross_sections/g13/verified"
+  ]
+ },
+ "fit_13": {
+  "needs": [
+   "nodes_13"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "13"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g13/nointer_grid.csv",
+   "data/cache/cross_sections/g13/nointer_weights.csv",
+   "data/cache/cross_sections/g13/tree_grid.csv",
+   "data/cache/cross_sections/g13/tree_weights.csv",
+   "data/cache/cross_sections/g13/ts32_grid.csv",
+   "data/cache/cross_sections/g13/ts32_weights.csv",
+   "data/cache/cross_sections/g13/ts64_grid.csv",
+   "data/cache/cross_sections/g13/ts64_weights.csv",
+   "data/cache/cross_sections/g13/vtree_grid.csv",
+   "data/cache/cross_sections/g13/vtree_weights.csv"
+  ]
+ },
+ "nodes_14": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "14"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g14/checked",
+   "data/cache/cross_sections/g14/tree.bin",
+   "data/cache/cross_sections/g14/tree_composition.npz",
+   "data/cache/cross_sections/g14/ts32.bin",
+   "data/cache/cross_sections/g14/ts32_composition.npz",
+   "data/cache/cross_sections/g14/ts64.bin",
+   "data/cache/cross_sections/g14/ts64_composition.npz",
+   "data/cache/cross_sections/g14/verified"
+  ]
+ },
+ "fit_14": {
+  "needs": [
+   "nodes_14"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "14"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g14/nointer_grid.csv",
+   "data/cache/cross_sections/g14/nointer_weights.csv",
+   "data/cache/cross_sections/g14/tree_grid.csv",
+   "data/cache/cross_sections/g14/tree_weights.csv",
+   "data/cache/cross_sections/g14/ts32_grid.csv",
+   "data/cache/cross_sections/g14/ts32_weights.csv",
+   "data/cache/cross_sections/g14/ts64_grid.csv",
+   "data/cache/cross_sections/g14/ts64_weights.csv",
+   "data/cache/cross_sections/g14/vtree_grid.csv",
+   "data/cache/cross_sections/g14/vtree_weights.csv"
+  ]
+ },
+ "nodes_15": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "15"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g15/checked",
+   "data/cache/cross_sections/g15/tree.bin",
+   "data/cache/cross_sections/g15/tree_composition.npz",
+   "data/cache/cross_sections/g15/ts32.bin",
+   "data/cache/cross_sections/g15/ts32_composition.npz",
+   "data/cache/cross_sections/g15/ts64.bin",
+   "data/cache/cross_sections/g15/ts64_composition.npz",
+   "data/cache/cross_sections/g15/verified"
+  ]
+ },
+ "fit_15": {
+  "needs": [
+   "nodes_15"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "15"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g15/nointer_grid.csv",
+   "data/cache/cross_sections/g15/nointer_weights.csv",
+   "data/cache/cross_sections/g15/tree_grid.csv",
+   "data/cache/cross_sections/g15/tree_weights.csv",
+   "data/cache/cross_sections/g15/ts32_grid.csv",
+   "data/cache/cross_sections/g15/ts32_weights.csv",
+   "data/cache/cross_sections/g15/ts64_grid.csv",
+   "data/cache/cross_sections/g15/ts64_weights.csv",
+   "data/cache/cross_sections/g15/vtree_grid.csv",
+   "data/cache/cross_sections/g15/vtree_weights.csv"
+  ]
+ },
+ "nodes_16": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "16"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g16/checked",
+   "data/cache/cross_sections/g16/tree.bin",
+   "data/cache/cross_sections/g16/tree_composition.npz",
+   "data/cache/cross_sections/g16/ts32.bin",
+   "data/cache/cross_sections/g16/ts32_composition.npz",
+   "data/cache/cross_sections/g16/ts64.bin",
+   "data/cache/cross_sections/g16/ts64_composition.npz",
+   "data/cache/cross_sections/g16/verified"
+  ]
+ },
+ "fit_16": {
+  "needs": [
+   "nodes_16"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "16"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g16/nointer_grid.csv",
+   "data/cache/cross_sections/g16/nointer_weights.csv",
+   "data/cache/cross_sections/g16/tree_grid.csv",
+   "data/cache/cross_sections/g16/tree_heat_test.csv",
+   "data/cache/cross_sections/g16/tree_weights.csv",
+   "data/cache/cross_sections/g16/ts32_grid.csv",
+   "data/cache/cross_sections/g16/ts32_weights.csv",
+   "data/cache/cross_sections/g16/ts64_grid.csv",
+   "data/cache/cross_sections/g16/ts64_weights.csv",
+   "data/cache/cross_sections/g16/vtree_grid.csv",
+   "data/cache/cross_sections/g16/vtree_weights.csv"
+  ]
+ },
+ "nodes_17": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "17"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g17/checked",
+   "data/cache/cross_sections/g17/tree.bin",
+   "data/cache/cross_sections/g17/tree_composition.npz",
+   "data/cache/cross_sections/g17/ts32.bin",
+   "data/cache/cross_sections/g17/ts32_composition.npz",
+   "data/cache/cross_sections/g17/ts64.bin",
+   "data/cache/cross_sections/g17/ts64_composition.npz",
+   "data/cache/cross_sections/g17/verified"
+  ]
+ },
+ "fit_17": {
+  "needs": [
+   "nodes_17"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "17"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g17/nointer_grid.csv",
+   "data/cache/cross_sections/g17/nointer_weights.csv",
+   "data/cache/cross_sections/g17/tree_grid.csv",
+   "data/cache/cross_sections/g17/tree_weights.csv",
+   "data/cache/cross_sections/g17/ts32_grid.csv",
+   "data/cache/cross_sections/g17/ts32_weights.csv",
+   "data/cache/cross_sections/g17/ts64_grid.csv",
+   "data/cache/cross_sections/g17/ts64_weights.csv",
+   "data/cache/cross_sections/g17/vtree_grid.csv",
+   "data/cache/cross_sections/g17/vtree_weights.csv"
+  ]
+ },
+ "nodes_18": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "18"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g18/checked",
+   "data/cache/cross_sections/g18/tree.bin",
+   "data/cache/cross_sections/g18/tree_composition.npz",
+   "data/cache/cross_sections/g18/ts32.bin",
+   "data/cache/cross_sections/g18/ts32_composition.npz",
+   "data/cache/cross_sections/g18/ts64.bin",
+   "data/cache/cross_sections/g18/ts64_composition.npz",
+   "data/cache/cross_sections/g18/verified"
+  ]
+ },
+ "fit_18": {
+  "needs": [
+   "nodes_18"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "18"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g18/nointer_grid.csv",
+   "data/cache/cross_sections/g18/nointer_weights.csv",
+   "data/cache/cross_sections/g18/tree_grid.csv",
+   "data/cache/cross_sections/g18/tree_weights.csv",
+   "data/cache/cross_sections/g18/ts32_grid.csv",
+   "data/cache/cross_sections/g18/ts32_weights.csv",
+   "data/cache/cross_sections/g18/ts64_grid.csv",
+   "data/cache/cross_sections/g18/ts64_weights.csv",
+   "data/cache/cross_sections/g18/vtree_grid.csv",
+   "data/cache/cross_sections/g18/vtree_weights.csv"
+  ]
+ },
+ "nodes_19": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "19"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g19/checked",
+   "data/cache/cross_sections/g19/tree.bin",
+   "data/cache/cross_sections/g19/tree_composition.npz",
+   "data/cache/cross_sections/g19/ts32.bin",
+   "data/cache/cross_sections/g19/ts32_composition.npz",
+   "data/cache/cross_sections/g19/ts64.bin",
+   "data/cache/cross_sections/g19/ts64_composition.npz",
+   "data/cache/cross_sections/g19/verified"
+  ]
+ },
+ "fit_19": {
+  "needs": [
+   "nodes_19"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "19"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g19/nointer_grid.csv",
+   "data/cache/cross_sections/g19/nointer_weights.csv",
+   "data/cache/cross_sections/g19/tree_grid.csv",
+   "data/cache/cross_sections/g19/tree_weights.csv",
+   "data/cache/cross_sections/g19/ts32_grid.csv",
+   "data/cache/cross_sections/g19/ts32_weights.csv",
+   "data/cache/cross_sections/g19/ts64_grid.csv",
+   "data/cache/cross_sections/g19/ts64_weights.csv",
+   "data/cache/cross_sections/g19/vtree_grid.csv",
+   "data/cache/cross_sections/g19/vtree_weights.csv"
+  ]
+ },
+ "nodes_20": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "20"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g20/checked",
+   "data/cache/cross_sections/g20/tree.bin",
+   "data/cache/cross_sections/g20/tree_composition.npz",
+   "data/cache/cross_sections/g20/ts32.bin",
+   "data/cache/cross_sections/g20/ts32_composition.npz",
+   "data/cache/cross_sections/g20/ts64.bin",
+   "data/cache/cross_sections/g20/ts64_composition.npz",
+   "data/cache/cross_sections/g20/verified"
+  ]
+ },
+ "fit_20": {
+  "needs": [
+   "nodes_20"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "20"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g20/nointer_grid.csv",
+   "data/cache/cross_sections/g20/nointer_weights.csv",
+   "data/cache/cross_sections/g20/tree_grid.csv",
+   "data/cache/cross_sections/g20/tree_weights.csv",
+   "data/cache/cross_sections/g20/ts32_grid.csv",
+   "data/cache/cross_sections/g20/ts32_weights.csv",
+   "data/cache/cross_sections/g20/ts64_grid.csv",
+   "data/cache/cross_sections/g20/ts64_weights.csv",
+   "data/cache/cross_sections/g20/vtree_grid.csv",
+   "data/cache/cross_sections/g20/vtree_weights.csv"
+  ]
+ },
+ "nodes_21": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "21"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g21/checked",
+   "data/cache/cross_sections/g21/tree.bin",
+   "data/cache/cross_sections/g21/tree_composition.npz",
+   "data/cache/cross_sections/g21/ts32.bin",
+   "data/cache/cross_sections/g21/ts32_composition.npz",
+   "data/cache/cross_sections/g21/ts64.bin",
+   "data/cache/cross_sections/g21/ts64_composition.npz",
+   "data/cache/cross_sections/g21/verified"
+  ]
+ },
+ "fit_21": {
+  "needs": [
+   "nodes_21"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "21"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g21/nointer_grid.csv",
+   "data/cache/cross_sections/g21/nointer_weights.csv",
+   "data/cache/cross_sections/g21/tree_grid.csv",
+   "data/cache/cross_sections/g21/tree_weights.csv",
+   "data/cache/cross_sections/g21/ts32_grid.csv",
+   "data/cache/cross_sections/g21/ts32_weights.csv",
+   "data/cache/cross_sections/g21/ts64_grid.csv",
+   "data/cache/cross_sections/g21/ts64_weights.csv",
+   "data/cache/cross_sections/g21/vtree_grid.csv",
+   "data/cache/cross_sections/g21/vtree_weights.csv"
+  ]
+ },
+ "nodes_22": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "22"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g22/checked",
+   "data/cache/cross_sections/g22/tree.bin",
+   "data/cache/cross_sections/g22/tree_composition.npz",
+   "data/cache/cross_sections/g22/ts32.bin",
+   "data/cache/cross_sections/g22/ts32_composition.npz",
+   "data/cache/cross_sections/g22/ts64.bin",
+   "data/cache/cross_sections/g22/ts64_composition.npz",
+   "data/cache/cross_sections/g22/verified"
+  ]
+ },
+ "fit_22": {
+  "needs": [
+   "nodes_22"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "22"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g22/nointer_grid.csv",
+   "data/cache/cross_sections/g22/nointer_weights.csv",
+   "data/cache/cross_sections/g22/tree_grid.csv",
+   "data/cache/cross_sections/g22/tree_weights.csv",
+   "data/cache/cross_sections/g22/ts32_grid.csv",
+   "data/cache/cross_sections/g22/ts32_weights.csv",
+   "data/cache/cross_sections/g22/ts64_grid.csv",
+   "data/cache/cross_sections/g22/ts64_weights.csv",
+   "data/cache/cross_sections/g22/vtree_grid.csv",
+   "data/cache/cross_sections/g22/vtree_weights.csv"
+  ]
+ },
+ "nodes_23": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "23"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g23/checked",
+   "data/cache/cross_sections/g23/tree.bin",
+   "data/cache/cross_sections/g23/tree_composition.npz",
+   "data/cache/cross_sections/g23/ts32.bin",
+   "data/cache/cross_sections/g23/ts32_composition.npz",
+   "data/cache/cross_sections/g23/ts64.bin",
+   "data/cache/cross_sections/g23/ts64_composition.npz",
+   "data/cache/cross_sections/g23/verified"
+  ]
+ },
+ "fit_23": {
+  "needs": [
+   "nodes_23"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "23"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g23/nointer_grid.csv",
+   "data/cache/cross_sections/g23/nointer_weights.csv",
+   "data/cache/cross_sections/g23/tree_grid.csv",
+   "data/cache/cross_sections/g23/tree_weights.csv",
+   "data/cache/cross_sections/g23/ts32_grid.csv",
+   "data/cache/cross_sections/g23/ts32_weights.csv",
+   "data/cache/cross_sections/g23/ts64_grid.csv",
+   "data/cache/cross_sections/g23/ts64_weights.csv",
+   "data/cache/cross_sections/g23/vtree_grid.csv",
+   "data/cache/cross_sections/g23/vtree_weights.csv"
+  ]
+ },
+ "nodes_24": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "24"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g24/checked",
+   "data/cache/cross_sections/g24/tree.bin",
+   "data/cache/cross_sections/g24/tree_composition.npz",
+   "data/cache/cross_sections/g24/ts32.bin",
+   "data/cache/cross_sections/g24/ts32_composition.npz",
+   "data/cache/cross_sections/g24/ts64.bin",
+   "data/cache/cross_sections/g24/ts64_composition.npz",
+   "data/cache/cross_sections/g24/verified"
+  ]
+ },
+ "fit_24": {
+  "needs": [
+   "nodes_24"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "24"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g24/nointer_grid.csv",
+   "data/cache/cross_sections/g24/nointer_weights.csv",
+   "data/cache/cross_sections/g24/tree_grid.csv",
+   "data/cache/cross_sections/g24/tree_weights.csv",
+   "data/cache/cross_sections/g24/ts32_grid.csv",
+   "data/cache/cross_sections/g24/ts32_weights.csv",
+   "data/cache/cross_sections/g24/ts64_grid.csv",
+   "data/cache/cross_sections/g24/ts64_weights.csv",
+   "data/cache/cross_sections/g24/vtree_grid.csv",
+   "data/cache/cross_sections/g24/vtree_weights.csv"
+  ]
+ },
+ "nodes_25": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "25"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g25/checked",
+   "data/cache/cross_sections/g25/tree.bin",
+   "data/cache/cross_sections/g25/tree_composition.npz",
+   "data/cache/cross_sections/g25/ts32.bin",
+   "data/cache/cross_sections/g25/ts32_composition.npz",
+   "data/cache/cross_sections/g25/ts64.bin",
+   "data/cache/cross_sections/g25/ts64_composition.npz",
+   "data/cache/cross_sections/g25/verified"
+  ]
+ },
+ "fit_25": {
+  "needs": [
+   "nodes_25"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "25"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g25/nointer_grid.csv",
+   "data/cache/cross_sections/g25/nointer_weights.csv",
+   "data/cache/cross_sections/g25/tree_grid.csv",
+   "data/cache/cross_sections/g25/tree_weights.csv",
+   "data/cache/cross_sections/g25/ts32_grid.csv",
+   "data/cache/cross_sections/g25/ts32_weights.csv",
+   "data/cache/cross_sections/g25/ts64_grid.csv",
+   "data/cache/cross_sections/g25/ts64_weights.csv",
+   "data/cache/cross_sections/g25/vtree_grid.csv",
+   "data/cache/cross_sections/g25/vtree_weights.csv"
+  ]
+ },
+ "nodes_26": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "26"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g26/checked",
+   "data/cache/cross_sections/g26/tree.bin",
+   "data/cache/cross_sections/g26/tree_composition.npz",
+   "data/cache/cross_sections/g26/ts32.bin",
+   "data/cache/cross_sections/g26/ts32_composition.npz",
+   "data/cache/cross_sections/g26/ts64.bin",
+   "data/cache/cross_sections/g26/ts64_composition.npz",
+   "data/cache/cross_sections/g26/verified"
+  ]
+ },
+ "fit_26": {
+  "needs": [
+   "nodes_26"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "26"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g26/nointer_grid.csv",
+   "data/cache/cross_sections/g26/nointer_weights.csv",
+   "data/cache/cross_sections/g26/tree_grid.csv",
+   "data/cache/cross_sections/g26/tree_weights.csv",
+   "data/cache/cross_sections/g26/ts32_grid.csv",
+   "data/cache/cross_sections/g26/ts32_weights.csv",
+   "data/cache/cross_sections/g26/ts64_grid.csv",
+   "data/cache/cross_sections/g26/ts64_weights.csv",
+   "data/cache/cross_sections/g26/vtree_grid.csv",
+   "data/cache/cross_sections/g26/vtree_weights.csv"
+  ]
+ },
+ "nodes_27": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "27"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g27/checked",
+   "data/cache/cross_sections/g27/tree.bin",
+   "data/cache/cross_sections/g27/tree_composition.npz",
+   "data/cache/cross_sections/g27/ts32.bin",
+   "data/cache/cross_sections/g27/ts32_composition.npz",
+   "data/cache/cross_sections/g27/ts64.bin",
+   "data/cache/cross_sections/g27/ts64_composition.npz",
+   "data/cache/cross_sections/g27/verified"
+  ]
+ },
+ "fit_27": {
+  "needs": [
+   "nodes_27"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "27"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g27/nointer_grid.csv",
+   "data/cache/cross_sections/g27/nointer_weights.csv",
+   "data/cache/cross_sections/g27/tree_grid.csv",
+   "data/cache/cross_sections/g27/tree_weights.csv",
+   "data/cache/cross_sections/g27/ts32_grid.csv",
+   "data/cache/cross_sections/g27/ts32_weights.csv",
+   "data/cache/cross_sections/g27/ts64_grid.csv",
+   "data/cache/cross_sections/g27/ts64_weights.csv",
+   "data/cache/cross_sections/g27/vtree_grid.csv",
+   "data/cache/cross_sections/g27/vtree_weights.csv"
+  ]
+ },
+ "nodes_28": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "28"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g28/checked",
+   "data/cache/cross_sections/g28/tree.bin",
+   "data/cache/cross_sections/g28/tree_composition.npz",
+   "data/cache/cross_sections/g28/ts32.bin",
+   "data/cache/cross_sections/g28/ts32_composition.npz",
+   "data/cache/cross_sections/g28/ts64.bin",
+   "data/cache/cross_sections/g28/ts64_composition.npz",
+   "data/cache/cross_sections/g28/verified"
+  ]
+ },
+ "fit_28": {
+  "needs": [
+   "nodes_28"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "28"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g28/nointer_grid.csv",
+   "data/cache/cross_sections/g28/nointer_weights.csv",
+   "data/cache/cross_sections/g28/tree_grid.csv",
+   "data/cache/cross_sections/g28/tree_weights.csv",
+   "data/cache/cross_sections/g28/ts32_grid.csv",
+   "data/cache/cross_sections/g28/ts32_weights.csv",
+   "data/cache/cross_sections/g28/ts64_grid.csv",
+   "data/cache/cross_sections/g28/ts64_weights.csv",
+   "data/cache/cross_sections/g28/vtree_grid.csv",
+   "data/cache/cross_sections/g28/vtree_weights.csv"
+  ]
+ },
+ "nodes_29": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "29"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g29/checked",
+   "data/cache/cross_sections/g29/tree.bin",
+   "data/cache/cross_sections/g29/tree_composition.npz",
+   "data/cache/cross_sections/g29/ts32.bin",
+   "data/cache/cross_sections/g29/ts32_composition.npz",
+   "data/cache/cross_sections/g29/ts64.bin",
+   "data/cache/cross_sections/g29/ts64_composition.npz",
+   "data/cache/cross_sections/g29/verified"
+  ]
+ },
+ "fit_29": {
+  "needs": [
+   "nodes_29"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "29"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g29/nointer_grid.csv",
+   "data/cache/cross_sections/g29/nointer_weights.csv",
+   "data/cache/cross_sections/g29/tree_grid.csv",
+   "data/cache/cross_sections/g29/tree_weights.csv",
+   "data/cache/cross_sections/g29/ts32_grid.csv",
+   "data/cache/cross_sections/g29/ts32_weights.csv",
+   "data/cache/cross_sections/g29/ts64_grid.csv",
+   "data/cache/cross_sections/g29/ts64_weights.csv",
+   "data/cache/cross_sections/g29/vtree_grid.csv",
+   "data/cache/cross_sections/g29/vtree_weights.csv"
+  ]
+ },
+ "nodes_30": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "30"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g30/checked",
+   "data/cache/cross_sections/g30/tree.bin",
+   "data/cache/cross_sections/g30/tree_composition.npz",
+   "data/cache/cross_sections/g30/ts32.bin",
+   "data/cache/cross_sections/g30/ts32_composition.npz",
+   "data/cache/cross_sections/g30/ts64.bin",
+   "data/cache/cross_sections/g30/ts64_composition.npz",
+   "data/cache/cross_sections/g30/verified"
+  ]
+ },
+ "fit_30": {
+  "needs": [
+   "nodes_30"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "30"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g30/nointer_grid.csv",
+   "data/cache/cross_sections/g30/nointer_weights.csv",
+   "data/cache/cross_sections/g30/tree_grid.csv",
+   "data/cache/cross_sections/g30/tree_weights.csv",
+   "data/cache/cross_sections/g30/ts32_grid.csv",
+   "data/cache/cross_sections/g30/ts32_weights.csv",
+   "data/cache/cross_sections/g30/ts64_grid.csv",
+   "data/cache/cross_sections/g30/ts64_weights.csv",
+   "data/cache/cross_sections/g30/vtree_grid.csv",
+   "data/cache/cross_sections/g30/vtree_weights.csv"
+  ]
+ },
+ "nodes_31": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "31"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g31/checked",
+   "data/cache/cross_sections/g31/tree.bin",
+   "data/cache/cross_sections/g31/tree_composition.npz",
+   "data/cache/cross_sections/g31/ts32.bin",
+   "data/cache/cross_sections/g31/ts32_composition.npz",
+   "data/cache/cross_sections/g31/ts64.bin",
+   "data/cache/cross_sections/g31/ts64_composition.npz",
+   "data/cache/cross_sections/g31/verified"
+  ]
+ },
+ "fit_31": {
+  "needs": [
+   "nodes_31"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "31"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g31/nointer_grid.csv",
+   "data/cache/cross_sections/g31/nointer_weights.csv",
+   "data/cache/cross_sections/g31/tree_grid.csv",
+   "data/cache/cross_sections/g31/tree_weights.csv",
+   "data/cache/cross_sections/g31/ts32_grid.csv",
+   "data/cache/cross_sections/g31/ts32_weights.csv",
+   "data/cache/cross_sections/g31/ts64_grid.csv",
+   "data/cache/cross_sections/g31/ts64_weights.csv",
+   "data/cache/cross_sections/g31/vtree_grid.csv",
+   "data/cache/cross_sections/g31/vtree_weights.csv"
+  ]
+ },
+ "nodes_32": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "32"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g32/checked",
+   "data/cache/cross_sections/g32/tree.bin",
+   "data/cache/cross_sections/g32/tree_composition.npz",
+   "data/cache/cross_sections/g32/ts32.bin",
+   "data/cache/cross_sections/g32/ts32_composition.npz",
+   "data/cache/cross_sections/g32/ts64.bin",
+   "data/cache/cross_sections/g32/ts64_composition.npz",
+   "data/cache/cross_sections/g32/verified"
+  ]
+ },
+ "fit_32": {
+  "needs": [
+   "nodes_32"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "32"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g32/nointer_grid.csv",
+   "data/cache/cross_sections/g32/nointer_weights.csv",
+   "data/cache/cross_sections/g32/tree_grid.csv",
+   "data/cache/cross_sections/g32/tree_weights.csv",
+   "data/cache/cross_sections/g32/ts32_grid.csv",
+   "data/cache/cross_sections/g32/ts32_weights.csv",
+   "data/cache/cross_sections/g32/ts64_grid.csv",
+   "data/cache/cross_sections/g32/ts64_weights.csv",
+   "data/cache/cross_sections/g32/vtree_grid.csv",
+   "data/cache/cross_sections/g32/vtree_weights.csv"
+  ]
+ },
+ "nodes_33": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "33"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g33/checked",
+   "data/cache/cross_sections/g33/tree.bin",
+   "data/cache/cross_sections/g33/tree_composition.npz",
+   "data/cache/cross_sections/g33/ts32.bin",
+   "data/cache/cross_sections/g33/ts32_composition.npz",
+   "data/cache/cross_sections/g33/ts64.bin",
+   "data/cache/cross_sections/g33/ts64_composition.npz",
+   "data/cache/cross_sections/g33/verified"
+  ]
+ },
+ "fit_33": {
+  "needs": [
+   "nodes_33"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "33"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g33/nointer_grid.csv",
+   "data/cache/cross_sections/g33/nointer_weights.csv",
+   "data/cache/cross_sections/g33/tree_grid.csv",
+   "data/cache/cross_sections/g33/tree_weights.csv",
+   "data/cache/cross_sections/g33/ts32_grid.csv",
+   "data/cache/cross_sections/g33/ts32_weights.csv",
+   "data/cache/cross_sections/g33/ts64_grid.csv",
+   "data/cache/cross_sections/g33/ts64_weights.csv",
+   "data/cache/cross_sections/g33/vtree_grid.csv",
+   "data/cache/cross_sections/g33/vtree_weights.csv"
+  ]
+ },
+ "nodes_34": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "34"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g34/checked",
+   "data/cache/cross_sections/g34/tree.bin",
+   "data/cache/cross_sections/g34/tree_composition.npz",
+   "data/cache/cross_sections/g34/ts32.bin",
+   "data/cache/cross_sections/g34/ts32_composition.npz",
+   "data/cache/cross_sections/g34/ts64.bin",
+   "data/cache/cross_sections/g34/ts64_composition.npz",
+   "data/cache/cross_sections/g34/verified"
+  ]
+ },
+ "fit_34": {
+  "needs": [
+   "nodes_34"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "34"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g34/nointer_grid.csv",
+   "data/cache/cross_sections/g34/nointer_weights.csv",
+   "data/cache/cross_sections/g34/tree_grid.csv",
+   "data/cache/cross_sections/g34/tree_weights.csv",
+   "data/cache/cross_sections/g34/ts32_grid.csv",
+   "data/cache/cross_sections/g34/ts32_weights.csv",
+   "data/cache/cross_sections/g34/ts64_grid.csv",
+   "data/cache/cross_sections/g34/ts64_weights.csv",
+   "data/cache/cross_sections/g34/vtree_grid.csv",
+   "data/cache/cross_sections/g34/vtree_weights.csv"
+  ]
+ },
+ "nodes_35": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "35"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g35/checked",
+   "data/cache/cross_sections/g35/tree.bin",
+   "data/cache/cross_sections/g35/tree_composition.npz",
+   "data/cache/cross_sections/g35/ts32.bin",
+   "data/cache/cross_sections/g35/ts32_composition.npz",
+   "data/cache/cross_sections/g35/ts64.bin",
+   "data/cache/cross_sections/g35/ts64_composition.npz",
+   "data/cache/cross_sections/g35/verified"
+  ]
+ },
+ "fit_35": {
+  "needs": [
+   "nodes_35"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "35"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g35/nointer_grid.csv",
+   "data/cache/cross_sections/g35/nointer_weights.csv",
+   "data/cache/cross_sections/g35/tree_grid.csv",
+   "data/cache/cross_sections/g35/tree_weights.csv",
+   "data/cache/cross_sections/g35/ts32_grid.csv",
+   "data/cache/cross_sections/g35/ts32_weights.csv",
+   "data/cache/cross_sections/g35/ts64_grid.csv",
+   "data/cache/cross_sections/g35/ts64_weights.csv",
+   "data/cache/cross_sections/g35/vtree_grid.csv",
+   "data/cache/cross_sections/g35/vtree_weights.csv"
+  ]
+ },
+ "nodes_36": {
+  "needs": [
+   "stock_panel",
+   "reference",
+   "compiler"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "36"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g36/checked",
+   "data/cache/cross_sections/g36/tree.bin",
+   "data/cache/cross_sections/g36/tree_composition.npz",
+   "data/cache/cross_sections/g36/ts32.bin",
+   "data/cache/cross_sections/g36/ts32_composition.npz",
+   "data/cache/cross_sections/g36/ts64.bin",
+   "data/cache/cross_sections/g36/ts64_composition.npz",
+   "data/cache/cross_sections/g36/verified"
+  ]
+ },
+ "fit_36": {
+  "needs": [
+   "nodes_36"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "36"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g36/nointer_grid.csv",
+   "data/cache/cross_sections/g36/nointer_weights.csv",
+   "data/cache/cross_sections/g36/tree_grid.csv",
+   "data/cache/cross_sections/g36/tree_weights.csv",
+   "data/cache/cross_sections/g36/ts32_grid.csv",
+   "data/cache/cross_sections/g36/ts32_weights.csv",
+   "data/cache/cross_sections/g36/ts64_grid.csv",
+   "data/cache/cross_sections/g36/ts64_weights.csv",
+   "data/cache/cross_sections/g36/vtree_grid.csv",
+   "data/cache/cross_sections/g36/vtree_weights.csv"
+  ]
+ },
+ "groups": {
+  "needs": [
+   "fit_01",
+   "fit_02",
+   "fit_03",
+   "fit_04",
+   "fit_05",
+   "fit_06",
+   "fit_07",
+   "fit_08",
+   "fit_09",
+   "fit_10",
+   "fit_11",
+   "fit_12",
+   "fit_13",
+   "fit_14",
+   "fit_15",
+   "fit_16",
+   "fit_17",
+   "fit_18",
+   "fit_19",
+   "fit_20",
+   "fit_21",
+   "fit_22",
+   "fit_23",
+   "fit_24",
+   "fit_25",
+   "fit_26",
+   "fit_27",
+   "fit_28",
+   "fit_29",
+   "fit_30",
+   "fit_31",
+   "fit_32",
+   "fit_33",
+   "fit_34",
+   "fit_35",
+   "fit_36"
+  ],
+  "commands": [],
+  "products": []
+ },
+ "vtrain": {
+  "needs": [
+   "groups"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/vtrain.R"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g01/vtrain.csv",
+   "data/cache/cross_sections/g02/vtrain.csv",
+   "data/cache/cross_sections/g03/vtrain.csv",
+   "data/cache/cross_sections/g04/vtrain.csv",
+   "data/cache/cross_sections/g05/vtrain.csv",
+   "data/cache/cross_sections/g06/vtrain.csv",
+   "data/cache/cross_sections/g07/vtrain.csv",
+   "data/cache/cross_sections/g08/vtrain.csv",
+   "data/cache/cross_sections/g09/vtrain.csv",
+   "data/cache/cross_sections/g10/vtrain.csv",
+   "data/cache/cross_sections/g11/vtrain.csv",
+   "data/cache/cross_sections/g12/vtrain.csv",
+   "data/cache/cross_sections/g13/vtrain.csv",
+   "data/cache/cross_sections/g14/vtrain.csv",
+   "data/cache/cross_sections/g15/vtrain.csv",
+   "data/cache/cross_sections/g16/vtrain.csv",
+   "data/cache/cross_sections/g17/vtrain.csv",
+   "data/cache/cross_sections/g18/vtrain.csv",
+   "data/cache/cross_sections/g19/vtrain.csv",
+   "data/cache/cross_sections/g20/vtrain.csv",
+   "data/cache/cross_sections/g21/vtrain.csv",
+   "data/cache/cross_sections/g22/vtrain.csv",
+   "data/cache/cross_sections/g23/vtrain.csv",
+   "data/cache/cross_sections/g24/vtrain.csv",
+   "data/cache/cross_sections/g25/vtrain.csv",
+   "data/cache/cross_sections/g26/vtrain.csv",
+   "data/cache/cross_sections/g27/vtrain.csv",
+   "data/cache/cross_sections/g28/vtrain.csv",
+   "data/cache/cross_sections/g29/vtrain.csv",
+   "data/cache/cross_sections/g30/vtrain.csv",
+   "data/cache/cross_sections/g31/vtrain.csv",
+   "data/cache/cross_sections/g32/vtrain.csv",
+   "data/cache/cross_sections/g33/vtrain.csv",
+   "data/cache/cross_sections/g34/vtrain.csv",
+   "data/cache/cross_sections/g35/vtrain.csv",
+   "data/cache/cross_sections/g36/vtrain.csv"
+  ]
+ },
+ "empirical": {
+  "needs": [
+   "vtrain"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/experiments.py"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g01/empirical.csv",
+   "data/cache/cross_sections/g01/rolling.csv",
+   "data/cache/cross_sections/g01/rppca.csv",
+   "data/cache/cross_sections/g02/empirical.csv",
+   "data/cache/cross_sections/g02/rolling.csv",
+   "data/cache/cross_sections/g02/rppca.csv",
+   "data/cache/cross_sections/g03/empirical.csv",
+   "data/cache/cross_sections/g03/rolling.csv",
+   "data/cache/cross_sections/g03/rppca.csv",
+   "data/cache/cross_sections/g04/empirical.csv",
+   "data/cache/cross_sections/g04/rolling.csv",
+   "data/cache/cross_sections/g04/rppca.csv",
+   "data/cache/cross_sections/g05/empirical.csv",
+   "data/cache/cross_sections/g05/rolling.csv",
+   "data/cache/cross_sections/g05/rppca.csv",
+   "data/cache/cross_sections/g06/empirical.csv",
+   "data/cache/cross_sections/g06/rolling.csv",
+   "data/cache/cross_sections/g06/rppca.csv",
+   "data/cache/cross_sections/g07/empirical.csv",
+   "data/cache/cross_sections/g07/rolling.csv",
+   "data/cache/cross_sections/g07/rppca.csv",
+   "data/cache/cross_sections/g08/empirical.csv",
+   "data/cache/cross_sections/g08/rolling.csv",
+   "data/cache/cross_sections/g08/rppca.csv",
+   "data/cache/cross_sections/g09/empirical.csv",
+   "data/cache/cross_sections/g09/rolling.csv",
+   "data/cache/cross_sections/g09/rppca.csv",
+   "data/cache/cross_sections/g10/empirical.csv",
+   "data/cache/cross_sections/g10/rolling.csv",
+   "data/cache/cross_sections/g10/rppca.csv",
+   "data/cache/cross_sections/g11/empirical.csv",
+   "data/cache/cross_sections/g11/rolling.csv",
+   "data/cache/cross_sections/g11/rppca.csv",
+   "data/cache/cross_sections/g12/empirical.csv",
+   "data/cache/cross_sections/g12/rolling.csv",
+   "data/cache/cross_sections/g12/rppca.csv",
+   "data/cache/cross_sections/g13/empirical.csv",
+   "data/cache/cross_sections/g13/rolling.csv",
+   "data/cache/cross_sections/g13/rppca.csv",
+   "data/cache/cross_sections/g14/empirical.csv",
+   "data/cache/cross_sections/g14/rolling.csv",
+   "data/cache/cross_sections/g14/rppca.csv",
+   "data/cache/cross_sections/g15/empirical.csv",
+   "data/cache/cross_sections/g15/rolling.csv",
+   "data/cache/cross_sections/g15/rppca.csv",
+   "data/cache/cross_sections/g16/empirical.csv",
+   "data/cache/cross_sections/g16/rolling.csv",
+   "data/cache/cross_sections/g16/rppca.csv",
+   "data/cache/cross_sections/g17/empirical.csv",
+   "data/cache/cross_sections/g17/rolling.csv",
+   "data/cache/cross_sections/g17/rppca.csv",
+   "data/cache/cross_sections/g18/empirical.csv",
+   "data/cache/cross_sections/g18/rolling.csv",
+   "data/cache/cross_sections/g18/rppca.csv",
+   "data/cache/cross_sections/g19/empirical.csv",
+   "data/cache/cross_sections/g19/rolling.csv",
+   "data/cache/cross_sections/g19/rppca.csv",
+   "data/cache/cross_sections/g20/empirical.csv",
+   "data/cache/cross_sections/g20/rolling.csv",
+   "data/cache/cross_sections/g20/rppca.csv",
+   "data/cache/cross_sections/g21/empirical.csv",
+   "data/cache/cross_sections/g21/rolling.csv",
+   "data/cache/cross_sections/g21/rppca.csv",
+   "data/cache/cross_sections/g22/empirical.csv",
+   "data/cache/cross_sections/g22/rolling.csv",
+   "data/cache/cross_sections/g22/rppca.csv",
+   "data/cache/cross_sections/g23/empirical.csv",
+   "data/cache/cross_sections/g23/rolling.csv",
+   "data/cache/cross_sections/g23/rppca.csv",
+   "data/cache/cross_sections/g24/empirical.csv",
+   "data/cache/cross_sections/g24/rolling.csv",
+   "data/cache/cross_sections/g24/rppca.csv",
+   "data/cache/cross_sections/g25/empirical.csv",
+   "data/cache/cross_sections/g25/rolling.csv",
+   "data/cache/cross_sections/g25/rppca.csv",
+   "data/cache/cross_sections/g26/empirical.csv",
+   "data/cache/cross_sections/g26/rolling.csv",
+   "data/cache/cross_sections/g26/rppca.csv",
+   "data/cache/cross_sections/g27/empirical.csv",
+   "data/cache/cross_sections/g27/rolling.csv",
+   "data/cache/cross_sections/g27/rppca.csv",
+   "data/cache/cross_sections/g28/empirical.csv",
+   "data/cache/cross_sections/g28/rolling.csv",
+   "data/cache/cross_sections/g28/rppca.csv",
+   "data/cache/cross_sections/g29/empirical.csv",
+   "data/cache/cross_sections/g29/rolling.csv",
+   "data/cache/cross_sections/g29/rppca.csv",
+   "data/cache/cross_sections/g30/empirical.csv",
+   "data/cache/cross_sections/g30/rolling.csv",
+   "data/cache/cross_sections/g30/rppca.csv",
+   "data/cache/cross_sections/g31/empirical.csv",
+   "data/cache/cross_sections/g31/rolling.csv",
+   "data/cache/cross_sections/g31/rppca.csv",
+   "data/cache/cross_sections/g32/empirical.csv",
+   "data/cache/cross_sections/g32/rolling.csv",
+   "data/cache/cross_sections/g32/rppca.csv",
+   "data/cache/cross_sections/g33/empirical.csv",
+   "data/cache/cross_sections/g33/rolling.csv",
+   "data/cache/cross_sections/g33/rppca.csv",
+   "data/cache/cross_sections/g34/empirical.csv",
+   "data/cache/cross_sections/g34/rolling.csv",
+   "data/cache/cross_sections/g34/rppca.csv",
+   "data/cache/cross_sections/g35/empirical.csv",
+   "data/cache/cross_sections/g35/rolling.csv",
+   "data/cache/cross_sections/g35/rppca.csv",
+   "data/cache/cross_sections/g36/empirical.csv",
+   "data/cache/cross_sections/g36/rolling.csv",
+   "data/cache/cross_sections/g36/rppca.csv"
+  ]
+ },
+ "public_nodes": {
+  "needs": [
+   "groups"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/verify.py"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/high/public10.bin",
+   "data/cache/cross_sections/high/public10_sources.csv",
+   "results/tables/public_high_validation.csv",
+   "results/tables/public_nodes_validation.csv"
+  ]
+ },
+ "baseline": {
+  "needs": [
+   "empirical",
+   "public_nodes",
+   "reference_check"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/results.py",
+    "baseline"
+   ],
+   [
+    "python",
+    "src/cross_sections/diagnostics.py"
+   ]
+  ],
+  "products": []
+ },
+ "sparsity": {
+  "needs": [
+   "empirical"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/results.py",
+    "sparsity"
+   ]
+  ],
+  "products": []
+ },
+ "interactions": {
+  "needs": [
+   "empirical"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/results.py",
+    "interactions"
+   ]
+  ],
+  "products": []
+ },
+ "model_comparison": {
+  "needs": [
+   "empirical"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/results.py",
+    "model_comparison"
+   ]
+  ],
+  "products": []
+ },
+ "cases": {
+  "needs": [
+   "fit_16"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/case.py"
+   ]
+  ],
+  "products": []
+ },
+ "size_inputs": {
+  "needs": [
+   "nodes_16"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/size_inputs.py"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/size_filter/market.csv",
+   "data/cache/cross_sections/size_filter/tree_keep.txt",
+   "data/cache/cross_sections/size_filter/ts32_keep.txt",
+   "data/cache/cross_sections/size_filter/ts64_keep.txt"
+  ]
+ },
+ "large_sample": {
+  "needs": [
+   "size_inputs"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/portfolios.py",
+    "38"
+   ],
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/fit.R",
+    "38"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g38/checked",
+   "data/cache/cross_sections/g38/tree.bin",
+   "data/cache/cross_sections/g38/tree_composition.npz",
+   "data/cache/cross_sections/g38/tree_grid.csv",
+   "data/cache/cross_sections/g38/tree_weights.csv",
+   "data/cache/cross_sections/g38/ts32.bin",
+   "data/cache/cross_sections/g38/ts32_composition.npz",
+   "data/cache/cross_sections/g38/ts32_grid.csv",
+   "data/cache/cross_sections/g38/ts32_weights.csv",
+   "data/cache/cross_sections/g38/ts64.bin",
+   "data/cache/cross_sections/g38/ts64_composition.npz",
+   "data/cache/cross_sections/g38/ts64_grid.csv",
+   "data/cache/cross_sections/g38/ts64_weights.csv",
+   "data/cache/cross_sections/g38/verified"
+  ]
+ },
+ "size_selection": {
+  "needs": [
+   "size_inputs"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/size_filter.R"
+   ],
+   [
+    "python",
+    "src/cross_sections/size_diagnostic.py"
+   ],
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/size_filter.R",
+    "within"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/size_filter/tree_grid.csv",
+   "data/cache/cross_sections/size_filter/tree_weights.csv",
+   "data/cache/cross_sections/size_filter/ts32_grid.csv",
+   "data/cache/cross_sections/size_filter/ts32_weights.csv",
+   "data/cache/cross_sections/size_filter/ts64_grid.csv",
+   "data/cache/cross_sections/size_filter/ts64_weights.csv",
+   "data/cache/cross_sections/size_filter_within/tree_grid.csv",
+   "data/cache/cross_sections/size_filter_within/tree_keep.txt",
+   "data/cache/cross_sections/size_filter_within/tree_weights.csv",
+   "data/cache/cross_sections/size_filter_within/ts32_grid.csv",
+   "data/cache/cross_sections/size_filter_within/ts32_keep.txt",
+   "data/cache/cross_sections/size_filter_within/ts32_weights.csv",
+   "data/cache/cross_sections/size_filter_within/ts64_grid.csv",
+   "data/cache/cross_sections/size_filter_within/ts64_keep.txt",
+   "data/cache/cross_sections/size_filter_within/ts64_weights.csv"
+  ]
+ },
+ "robustness": {
+  "needs": [
+   "empirical",
+   "size_selection",
+   "large_sample"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/results.py",
+    "robustness"
+   ],
+   [
+    "python",
+    "src/cross_sections/results.py",
+    "size_table"
+   ],
+   [
+    "python",
+    "src/cross_sections/size_diagnostic.py",
+    "evaluate"
+   ]
+  ],
+  "products": []
+ },
+ "pools": {
+  "needs": [
+   "groups",
+   "public_nodes"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/high_inputs.py",
+    "combine"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/high/DS25.bin",
+   "data/cache/cross_sections/high/DS6.bin",
+   "data/cache/cross_sections/high/Decile.bin",
+   "data/cache/cross_sections/high/Quintile.bin",
+   "data/cache/cross_sections/high/tree10.bin",
+   "data/cache/cross_sections/high/tree10_sources.csv",
+   "data/cache/cross_sections/high/tree40.bin",
+   "data/cache/cross_sections/high/tree40_sources.csv",
+   "data/cache/cross_sections/high/vtree10.bin",
+   "data/cache/cross_sections/high/vtree10_sources.csv",
+   "data/cache/cross_sections/high/vtree40.bin",
+   "data/cache/cross_sections/high/vtree40_sources.csv"
+  ]
+ },
+ "pool_Quintile": {
+  "needs": [
+   "pools"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/high.R",
+    "Quintile"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/high/Quintile_grid.csv",
+   "data/cache/cross_sections/high/Quintile_weights.csv"
+  ]
+ },
+ "pool_Decile": {
+  "needs": [
+   "pools"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/high.R",
+    "Decile"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/high/Decile_grid.csv",
+   "data/cache/cross_sections/high/Decile_weights.csv"
+  ]
+ },
+ "pool_DS6": {
+  "needs": [
+   "pools"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/high.R",
+    "DS6"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/high/DS6_grid.csv",
+   "data/cache/cross_sections/high/DS6_weights.csv"
+  ]
+ },
+ "pool_DS25": {
+  "needs": [
+   "pools"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/high.R",
+    "DS25"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/high/DS25_grid.csv",
+   "data/cache/cross_sections/high/DS25_weights.csv"
+  ]
+ },
+ "pool_tree10": {
+  "needs": [
+   "pools"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/high.R",
+    "tree10"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/high/tree10_grid.csv",
+   "data/cache/cross_sections/high/tree10_weights.csv"
+  ]
+ },
+ "pool_tree40": {
+  "needs": [
+   "pools"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/high.R",
+    "tree40"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/high/tree40_grid.csv",
+   "data/cache/cross_sections/high/tree40_weights.csv"
+  ]
+ },
+ "pool_public10": {
+  "needs": [
+   "pools"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/high.R",
+    "public10"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/high/public10_grid.csv",
+   "data/cache/cross_sections/high/public10_weights.csv"
+  ]
+ },
+ "variance_pools": {
+  "needs": [
+   "pools"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/high_variance.R"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/high/vtree10_selection_grid.csv",
+   "data/cache/cross_sections/high/vtree10_selection_train.csv",
+   "data/cache/cross_sections/high/vtree10_selection_weights.csv",
+   "data/cache/cross_sections/high/vtree40_selection_grid.csv",
+   "data/cache/cross_sections/high/vtree40_selection_train.csv",
+   "data/cache/cross_sections/high/vtree40_selection_weights.csv"
+  ]
+ },
+ "high_dimensional": {
+  "needs": [
+   "variance_pools",
+   "pool_Quintile",
+   "pool_Decile",
+   "pool_DS6",
+   "pool_DS25",
+   "pool_tree10",
+   "pool_tree40",
+   "pool_public10"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/results.py",
+    "high_dimensional"
+   ]
+  ],
+  "products": []
+ },
+ "cross_validation": {
+  "needs": [
+   "groups"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/cv.R",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g01/cv_tree.csv",
+   "data/cache/cross_sections/g01/cv_ts32.csv",
+   "data/cache/cross_sections/g01/cv_ts64.csv",
+   "data/cache/cross_sections/g02/cv_tree.csv",
+   "data/cache/cross_sections/g02/cv_ts32.csv",
+   "data/cache/cross_sections/g02/cv_ts64.csv",
+   "data/cache/cross_sections/g03/cv_tree.csv",
+   "data/cache/cross_sections/g03/cv_ts32.csv",
+   "data/cache/cross_sections/g03/cv_ts64.csv",
+   "data/cache/cross_sections/g04/cv_tree.csv",
+   "data/cache/cross_sections/g04/cv_ts32.csv",
+   "data/cache/cross_sections/g04/cv_ts64.csv",
+   "data/cache/cross_sections/g05/cv_tree.csv",
+   "data/cache/cross_sections/g05/cv_ts32.csv",
+   "data/cache/cross_sections/g05/cv_ts64.csv",
+   "data/cache/cross_sections/g06/cv_tree.csv",
+   "data/cache/cross_sections/g06/cv_ts32.csv",
+   "data/cache/cross_sections/g06/cv_ts64.csv",
+   "data/cache/cross_sections/g07/cv_tree.csv",
+   "data/cache/cross_sections/g07/cv_ts32.csv",
+   "data/cache/cross_sections/g07/cv_ts64.csv",
+   "data/cache/cross_sections/g08/cv_tree.csv",
+   "data/cache/cross_sections/g08/cv_ts32.csv",
+   "data/cache/cross_sections/g08/cv_ts64.csv",
+   "data/cache/cross_sections/g09/cv_tree.csv",
+   "data/cache/cross_sections/g09/cv_ts32.csv",
+   "data/cache/cross_sections/g09/cv_ts64.csv",
+   "data/cache/cross_sections/g10/cv_tree.csv",
+   "data/cache/cross_sections/g10/cv_ts32.csv",
+   "data/cache/cross_sections/g10/cv_ts64.csv",
+   "data/cache/cross_sections/g11/cv_tree.csv",
+   "data/cache/cross_sections/g11/cv_ts32.csv",
+   "data/cache/cross_sections/g11/cv_ts64.csv",
+   "data/cache/cross_sections/g12/cv_tree.csv",
+   "data/cache/cross_sections/g12/cv_ts32.csv",
+   "data/cache/cross_sections/g12/cv_ts64.csv",
+   "data/cache/cross_sections/g13/cv_tree.csv",
+   "data/cache/cross_sections/g13/cv_ts32.csv",
+   "data/cache/cross_sections/g13/cv_ts64.csv",
+   "data/cache/cross_sections/g14/cv_tree.csv",
+   "data/cache/cross_sections/g14/cv_ts32.csv",
+   "data/cache/cross_sections/g14/cv_ts64.csv",
+   "data/cache/cross_sections/g15/cv_tree.csv",
+   "data/cache/cross_sections/g15/cv_ts32.csv",
+   "data/cache/cross_sections/g15/cv_ts64.csv",
+   "data/cache/cross_sections/g16/cv_tree.csv",
+   "data/cache/cross_sections/g16/cv_ts32.csv",
+   "data/cache/cross_sections/g16/cv_ts64.csv",
+   "data/cache/cross_sections/g17/cv_tree.csv",
+   "data/cache/cross_sections/g17/cv_ts32.csv",
+   "data/cache/cross_sections/g17/cv_ts64.csv",
+   "data/cache/cross_sections/g18/cv_tree.csv",
+   "data/cache/cross_sections/g18/cv_ts32.csv",
+   "data/cache/cross_sections/g18/cv_ts64.csv",
+   "data/cache/cross_sections/g19/cv_tree.csv",
+   "data/cache/cross_sections/g19/cv_ts32.csv",
+   "data/cache/cross_sections/g19/cv_ts64.csv",
+   "data/cache/cross_sections/g20/cv_tree.csv",
+   "data/cache/cross_sections/g20/cv_ts32.csv",
+   "data/cache/cross_sections/g20/cv_ts64.csv",
+   "data/cache/cross_sections/g21/cv_tree.csv",
+   "data/cache/cross_sections/g21/cv_ts32.csv",
+   "data/cache/cross_sections/g21/cv_ts64.csv",
+   "data/cache/cross_sections/g22/cv_tree.csv",
+   "data/cache/cross_sections/g22/cv_ts32.csv",
+   "data/cache/cross_sections/g22/cv_ts64.csv",
+   "data/cache/cross_sections/g23/cv_tree.csv",
+   "data/cache/cross_sections/g23/cv_ts32.csv",
+   "data/cache/cross_sections/g23/cv_ts64.csv",
+   "data/cache/cross_sections/g24/cv_tree.csv",
+   "data/cache/cross_sections/g24/cv_ts32.csv",
+   "data/cache/cross_sections/g24/cv_ts64.csv",
+   "data/cache/cross_sections/g25/cv_tree.csv",
+   "data/cache/cross_sections/g25/cv_ts32.csv",
+   "data/cache/cross_sections/g25/cv_ts64.csv",
+   "data/cache/cross_sections/g26/cv_tree.csv",
+   "data/cache/cross_sections/g26/cv_ts32.csv",
+   "data/cache/cross_sections/g26/cv_ts64.csv",
+   "data/cache/cross_sections/g27/cv_tree.csv",
+   "data/cache/cross_sections/g27/cv_ts32.csv",
+   "data/cache/cross_sections/g27/cv_ts64.csv",
+   "data/cache/cross_sections/g28/cv_tree.csv",
+   "data/cache/cross_sections/g28/cv_ts32.csv",
+   "data/cache/cross_sections/g28/cv_ts64.csv",
+   "data/cache/cross_sections/g29/cv_tree.csv",
+   "data/cache/cross_sections/g29/cv_ts32.csv",
+   "data/cache/cross_sections/g29/cv_ts64.csv",
+   "data/cache/cross_sections/g30/cv_tree.csv",
+   "data/cache/cross_sections/g30/cv_ts32.csv",
+   "data/cache/cross_sections/g30/cv_ts64.csv",
+   "data/cache/cross_sections/g31/cv_tree.csv",
+   "data/cache/cross_sections/g31/cv_ts32.csv",
+   "data/cache/cross_sections/g31/cv_ts64.csv",
+   "data/cache/cross_sections/g32/cv_tree.csv",
+   "data/cache/cross_sections/g32/cv_ts32.csv",
+   "data/cache/cross_sections/g32/cv_ts64.csv",
+   "data/cache/cross_sections/g33/cv_tree.csv",
+   "data/cache/cross_sections/g33/cv_ts32.csv",
+   "data/cache/cross_sections/g33/cv_ts64.csv",
+   "data/cache/cross_sections/g34/cv_tree.csv",
+   "data/cache/cross_sections/g34/cv_ts32.csv",
+   "data/cache/cross_sections/g34/cv_ts64.csv",
+   "data/cache/cross_sections/g35/cv_tree.csv",
+   "data/cache/cross_sections/g35/cv_ts32.csv",
+   "data/cache/cross_sections/g35/cv_ts64.csv",
+   "data/cache/cross_sections/g36/cv_tree.csv",
+   "data/cache/cross_sections/g36/cv_ts32.csv",
+   "data/cache/cross_sections/g36/cv_ts64.csv"
+  ]
+ },
+ "appendix": {
+  "needs": [
+   "cases",
+   "robustness",
+   "high_dimensional",
+   "cross_validation"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/cross_sections/distributions.py"
+   ],
+   [
+    "python",
+    "src/cross_sections/results.py",
+    "appendix"
+   ],
+   [
+    "python",
+    "src/cross_sections/results.py",
+    "cv"
+   ]
+  ],
+  "products": []
+ },
+ "native_check": {
+  "needs": [
+   "groups"
+  ],
+  "commands": [
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/native_check.R",
+    "24"
+   ],
+   [
+    "Rscript",
+    "--vanilla",
+    "src/cross_sections/native_check.R",
+    "30"
+   ]
+  ],
+  "products": [
+   "data/cache/cross_sections/g24/native.csv",
+   "data/cache/cross_sections/g30/native.csv"
+  ]
+ },
+ "test": {
+  "needs": [],
+  "commands": [
+   [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+   ],
+   [
+    "Rscript",
+    "--vanilla",
+    "src/check_clean_metrics.R"
+   ],
+   [
+    "python",
+    "src/cross_sections/check_results.py"
+   ],
+   [
+    "python",
+    "src/cross_sections/catalog.py"
+   ]
+  ],
+  "products": []
+ },
+ "all": {
+  "needs": [
+   "baseline",
+   "sparsity",
+   "interactions",
+   "model_comparison",
+   "cases",
+   "robustness",
+   "high_dimensional",
+   "appendix",
+   "native_check"
+  ],
+  "commands": [
+   [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+   ],
+   [
+    "Rscript",
+    "--vanilla",
+    "src/check_clean_metrics.R"
+   ],
+   [
+    "python",
+    "src/cross_sections/check_results.py"
+   ],
+   [
+    "python",
+    "src/cross_sections/catalog.py"
+   ]
+  ],
+  "products": []
+ },
+ "prepare": {
+  "needs": [
+   "stock_panel",
+   "compiler"
+  ],
+  "commands": [],
+  "products": []
+ }
+}

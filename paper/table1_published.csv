@@ -1,0 +1,53 @@
+method,n_assets,metric,factor_model,unit,paper_value
+AP Trees,10,sr_monthly,,ratio,0.65
+AP Trees,40,sr_monthly,,ratio,0.69
+TS,32,sr_monthly,,ratio,0.51
+TS,64,sr_monthly,,ratio,0.53
+AP Trees,10,alpha,FF3,test_mean_one,0.94
+AP Trees,40,alpha,FF3,test_mean_one,0.90
+TS,32,alpha,FF3,test_mean_one,0.75
+TS,64,alpha,FF3,test_mean_one,0.84
+AP Trees,10,t_alpha,FF3,t,10.11
+AP Trees,40,t_alpha,FF3,t,11.03
+TS,32,t_alpha,FF3,t,7.40
+TS,64,t_alpha,FF3,t,8.13
+AP Trees,10,alpha,FF5,test_mean_one,0.81
+AP Trees,40,alpha,FF5,test_mean_one,0.76
+TS,32,alpha,FF5,test_mean_one,0.47
+TS,64,alpha,FF5,test_mean_one,0.61
+AP Trees,10,t_alpha,FF5,t,8.76
+AP Trees,40,t_alpha,FF5,t,9.60
+TS,32,t_alpha,FF5,t,5.57
+TS,64,t_alpha,FF5,t,6.73
+AP Trees,10,alpha,XSF,test_mean_one,0.81
+AP Trees,40,alpha,XSF,test_mean_one,0.76
+TS,32,alpha,XSF,test_mean_one,0.46
+TS,64,alpha,XSF,test_mean_one,0.61
+AP Trees,10,t_alpha,XSF,t,8.77
+AP Trees,40,t_alpha,XSF,t,9.46
+TS,32,t_alpha,XSF,t,5.39
+TS,64,t_alpha,XSF,t,6.69
+AP Trees,10,alpha,FF11,test_mean_one,0.89
+AP Trees,40,alpha,FF11,test_mean_one,0.80
+TS,32,alpha,FF11,test_mean_one,0.37
+TS,64,alpha,FF11,test_mean_one,0.65
+AP Trees,10,t_alpha,FF11,t,9.12
+AP Trees,40,t_alpha,FF11,t,9.60
+TS,32,t_alpha,FF11,t,4.29
+TS,64,t_alpha,FF11,t,6.91
+AP Trees,10,xs_r2_adj,FF3,percent,18.0
+AP Trees,40,xs_r2_adj,FF3,percent,51.0
+TS,32,xs_r2_adj,FF3,percent,82.0
+TS,64,xs_r2_adj,FF3,percent,82.0
+AP Trees,10,xs_r2_adj,FF5,percent,11.0
+AP Trees,40,xs_r2_adj,FF5,percent,64.0
+TS,32,xs_r2_adj,FF5,percent,91.0
+TS,64,xs_r2_adj,FF5,percent,90.0
+AP Trees,10,xs_r2_adj,XSF,percent,28.0
+AP Trees,40,xs_r2_adj,XSF,percent,65.0
+TS,32,xs_r2_adj,XSF,percent,91.0
+TS,64,xs_r2_adj,XSF,percent,90.0
+AP Trees,10,xs_r2_adj,FF11,percent,
+AP Trees,40,xs_r2_adj,FF11,percent,42.0
+TS,32,xs_r2_adj,FF11,percent,92.0
+TS,64,xs_r2_adj,FF11,percent,87.0

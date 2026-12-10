@@ -1,0 +1,13 @@
+source("src/cross_sections/fit.R")
+source("original/code/2_AP_Pruning/lasso.R")
+id <- as.integer(commandArgs(TRUE)[1]);d<-file.path(base,sprintf("g%02d",id))
+x <- read_ports(d,"tree"); s <- 2^(-paths$depth/2)
+w <- subset(read.csv(file.path(d,"tree_weights.csv")),k==10)
+z <- sweep(x[1:360,],2,s,"*"); e <- eigen(cov(z),symmetric=TRUE);ok <- e$values>1e-10
+V <- e$vectors[,ok];D <- e$values[ok];mu <- colMeans(z)
+X <- (V%*%diag(sqrt(D)))%*%t(V)
+y <- (V%*%diag(1/sqrt(D)))%*%t(V)%*%(mu+unique(w$lambda0)*mean(mu))
+res <- lasso(X,y,unique(w$lambda2),kmin=5,kmax=50)
+b <- res[[1]][match(10,res[[2]]),]*s;b <- b/abs(sum(b))
+stopifnot(identical(which(b!=0),w$idx),max(abs(b[w$idx]-w$weight))<1e-7)
+write.csv(data.frame(id,max_weight_error=max(abs(b[w$idx]-w$weight)),sr=sr(as.matrix(x[361:636,]%*%b))),file.path(d,"native.csv"),row.names=FALSE)
